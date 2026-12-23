@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leonida Money Map: unofficial GTA VI guide</title>
+<meta name="description" content="Free fan-made GTA VI map of money spots, bank vaults, hideouts, rare cars and weapons, with safe codes, chapter filters and English/Hebrew. Built for your phone while you play.">
+<meta property="og:title" content="Leonida Money Map: unofficial GTA VI guide">
+<meta property="og:description" content="Money spots, rare cars and weapons on one phone-friendly map, with safe codes and chapter filters. Free and fan-made.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aharon429.github.io/leonida-money-map/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%2305080b%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23f5c518%22/%3E%3Ctext x=%2216%22 y=%2222.5%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2218%22 fill=%22%230b0f13%22%3E$%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A zoomable second-screen map of Leonida from GTA 6 built on a recoloured community map, styled like a dark in-game pause map with colour-coded blips. It pins money spots (bank vaults, banks, gang hideouts, loot runs, fences), rare and free cars, tanks and unique weapons at their in-game coordinates, with safe codes, where-to-look notes and pin accuracy. Tap a blip, mark it found or set a waypoint; filter by category and story chapter. Like a companion map app for a phone beside the console.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sea:#132130;--hud:#0b0f13ea;--line:#2c3640;--ink:#f1f3f5;--mute:#9aa7b3;--acc:#ff5fa2;--wp:#c86bff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:15px/1.45 Saira,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;margin:0;line-height:1}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:#8cc8ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:fixed;inset:0;touch-action:none;cursor:grab;background:var(--sea)}
+main.drag{cursor:grabbing}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;display:flex;flex-direction:column;gap:8px;z-index:5;pointer-events:none;background:linear-gradient(#05080bd8,#05080b00)}
+.top>*{pointer-events:auto}
+.bar{display:flex;gap:10px;align-items:center}
+.brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand h1{font-size:26px;letter-spacing:.02em}
+.brand h1 b{color:var(--acc)}
+.brand small{color:var(--mute);font-size:12px}
+.search{flex:1;max-width:340px;margin-left:auto;background:#0b0f13d0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#0b0f13d8;border-radius:999px;padding:6px 12px 6px 6px;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;min-height:38px;letter-spacing:.02em}
+.chip small{color:var(--mute);font-weight:600}
+.chip[aria-pressed=false]{opacity:.38}
+.chip.sep{margin-left:6px}
+.brand h1 small{display:block;font:600 11px Saira,system-ui,sans-serif;color:var(--mute);letter-spacing:.03em;margin-top:3px}
+.lang{flex:none;min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#0b0f13d0;font:800 15px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
+#welcome{position:fixed;inset:0;z-index:30;background:#05080bcc;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#welcome.on{display:flex}
+#welcome .box{width:min(460px,100%);background:#0b0f13;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:16px;padding:18px 18px calc(16px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto}
+#welcome h2{font-size:30px}#welcome h2 b{color:var(--acc)}
+#welcome .sub{color:var(--mute);font-size:13px;margin-top:4px}
+#welcome p.lead{font-size:16px;margin:12px 0 8px}
+#welcome ul{margin:0;padding-inline-start:18px;font-size:14px;color:#cbd5dd}#welcome li{margin:6px 0}
+#welcome .row2{display:flex;gap:8px;margin-top:14px}
+#welcome .row2 button{flex:1;min-height:48px;border-radius:11px;border:1px solid var(--line);background:#16202a;font:800 17px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
+#welcome .row2 button[aria-pressed=true]{border-color:var(--acc);background:#3a1830}
+#welcome .go{width:100%;margin-top:10px;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:800 19px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
+.card .rep{display:block;margin-top:10px;font-size:13px;color:#8cc8ff;text-decoration:none;min-height:32px;line-height:32px}
+.foot h4{margin:10px 0 2px;color:var(--ink);font-size:13px}
+html[dir=rtl] .card{border-left:1px solid var(--line);border-right:4px solid var(--c,#fff)}
+html[dir=rtl] .card .x{right:auto;left:6px}
+html[dir=rtl] .card h2{margin:4px 0 2px 40px}
+html[dir=rtl] .card ol{padding-left:0;padding-right:20px}
+html[dir=rtl] .row{text-align:right}
+html[dir=rtl] .row em{text-align:left}
+html[dir=rtl] .tag,html[dir=rtl] .dot{margin-right:0;margin-left:5px}
+.wchip small{unicode-bidi:isolate;margin-inline-start:6px!important;margin-left:0}
+html[dir=rtl] .search{margin-left:0;margin-right:auto}
+html[dir=rtl] .chip{padding:6px 6px 6px 12px}
+html[dir=rtl] .chip.sep{margin-left:0;margin-right:6px}
+html[dir=rtl] .foot ul{padding-left:0;padding-right:18px}
+[dir=auto]{unicode-bidi:plaintext}
+</style>
+<main id="stage" aria-label="Zoomable map of Leonida">
+ <svg id="map" xmlns="http://www.w3.org/2000/svg">
+  <g id="world">
+   <rect x="-60000" y="-60000" width="120000" height="120000" fill="#132130"/>
+   <image href="overview.webp" x="-11264" y="-11264" width="15360" height="20480" preserveAspectRatio="none"/>
+   <g id="tiles"></g>
+  </g>
+  <g id="labels"></g>
+  <g id="pins"></g>
+ </svg>
+</main>
+
+<div class="top">
+ <div class="bar">
+  <div class="brand"><h1>Leonida <b>Money Map</b><small data-t="sub"></small></h1><small id="prog"></small></div>
+  <input class="search" id="q" type="search" data-tp="search" aria-label="Search">
+  <button class="lang" id="lang" aria-label="Language"></button>
+ </div>
+ <div class="chips" id="cats"></div>
+</div>
+
+<style>
+.side{position:fixed;right:12px;top:108px;bottom:12px;width:330px;background:var(--hud);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;z-index:4;overflow:hidden;backdrop-filter:blur(6px)}
+.grab{display:none}
+.opts{padding:12px 14px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.lbl{font:700 12px "Saira Condensed",sans-serif;letter-spacing:.04em;color:var(--mute)}
+.seg{display:flex;background:#141b22;border-radius:9px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;border-radius:7px;padding:7px 0;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;color:var(--mute);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.wchips{display:flex;gap:6px;flex-wrap:wrap}
+.wchip{flex:1 1 auto;min-height:38px;border:1px solid var(--line);background:#141b22;border-radius:9px;padding:6px 10px;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;color:var(--ink)}
+.wchip small{color:var(--mute);font-weight:600}
+.wchip.any[aria-pressed=true]{background:#1c4a2b;border-color:#3d8a52}
+.wchip.ch[aria-pressed=true]{background:#2a2f55;border-color:#5a64c8}
+.wchip[aria-pressed=false]{opacity:.45}
+.tag{display:inline-block;font:700 11px "Saira Condensed",sans-serif;padding:0 6px;border-radius:5px;margin-right:5px;vertical-align:1px;letter-spacing:.03em}
+.tag.any{background:#1c4a2b;color:#a6e8b7}.tag.ch{background:#2a2f55;color:#c3c9ff}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;cursor:pointer;min-height:36px}
+.tg input{width:20px;height:20px;accent-color:var(--acc)}
+.list{flex:1;overflow-y:auto}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border:0;border-bottom:1px solid #1a222b;cursor:pointer;width:100%;background:none;text-align:left}
+.row:hover,.row.on{background:#1a2a3a}
+.row b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--mute);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{font:700 15px "Saira Condensed",sans-serif;font-style:normal;color:#f5c518;text-align:right;white-space:nowrap}
+.row em.t{color:var(--mute);font-size:13px}
+.row.lock{opacity:.4}
+.row.got b{text-decoration:line-through;text-decoration-color:#7ee08a}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.exp{min-height:40px;border:1px solid #2b5b80;background:#12293b;border-radius:9px;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;color:#bfe3ff}
+.exp[hidden]{display:none}
+.foot{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.foot summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:13px}
+.foot li{margin:4px 0}
+.ctl{position:fixed;right:356px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:4}
+.ctl button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--hud);font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.ctl button.wp{color:var(--wp)}
+.ctl button[hidden]{display:none}
+.card{position:fixed;left:12px;bottom:34px;width:min(400px,calc(100vw - 24px));background:var(--hud);border:1px solid var(--line);border-left:4px solid var(--c,#fff);border-radius:14px;padding:14px 16px;z-index:6;box-shadow:0 14px 40px #000a;display:none;max-height:min(72dvh,640px);overflow-y:auto;backdrop-filter:blur(6px)}
+.card.show{display:block}
+.card .cat{font:700 13px "Saira Condensed",sans-serif;letter-spacing:.04em;color:var(--c)}
+.card h2{font-size:28px;margin:4px 40px 2px 0}
+.card .area{color:var(--mute);font-size:13px}
+.card .pay{font:800 30px "Saira Condensed",sans-serif;color:#f5c518;margin:8px 0 2px}
+.card .pay.t{font-size:20px;color:var(--ink)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.card .meta span{background:#1a2530;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:600}
+.pin-b{background:#1c3d27!important;color:#9fe3b0}
+.pin-a{background:#3d331a!important;color:#f3d27a}
+.pin-r{background:#3a2228!important;color:#f2a3b3}
+.pin-u{background:#12304a!important;color:#9fd3ff}
+.w-any{background:#1c4a2b!important;color:#a6e8b7}
+.w-ch{background:#2a2f55!important;color:#c3c9ff}
+.pics{margin:10px 0 4px}
+.pics .zi{display:block;width:100%;height:150px;border-radius:10px;border:1px solid var(--line);background:#0d141b}
+.pics .cap{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin:4px 2px 0}
+.pics .strip{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.pics .ph{flex:0 0 auto;width:112px;height:84px;border-radius:9px;border:1px solid var(--line);background:#141b22 center/cover;cursor:pointer;padding:0}
+.pics .add{flex:0 0 auto;width:112px;height:84px;border-radius:9px;border:1.5px dashed #4b5b69;background:#10171e;color:var(--ink);font:700 14px "Saira Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.pics .add small{color:var(--mute);font:600 11px Saira,sans-serif}
+.pics .web{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border-radius:9px;background:#1a2530;color:var(--ink);font:700 13px Saira,sans-serif;text-decoration:none}
+.pics .tip{font-size:11.5px;color:var(--mute);margin:6px 2px 0}
+#pv{position:fixed;inset:0;background:#000e;z-index:20;display:none;flex-direction:column}
+#pv.on{display:flex}
+#pv img{flex:1;min-height:0;width:100%;object-fit:contain}
+#pv .bar{display:flex;gap:10px;justify-content:space-between;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+#pv button{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#1a2530;color:#fff;font:700 15px Saira,sans-serif}
+#pv .del{background:#4a1f2c;border-color:#7a2f44}
+.card .find{margin:8px 0 0;background:#102233;border:1px solid #234763;border-radius:10px;padding:8px 10px;font-size:14px}
+.card .find b{color:#9fd3ff}
+.card .sell{margin:6px 0 0;font-size:13.5px;color:#cbd5dd}
+.card .sell b{color:#fff}
+.card .acts button.m{flex:.8}
+#aim{position:fixed;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;display:none}
+#aim.on{display:block}
+#aim svg{position:absolute;left:-30px;top:-30px}
+.movebar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;background:#0b1a28f2;border:1px solid #2b5b80;border-radius:14px;padding:12px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.movebar.on{display:flex}
+.movebar p{margin:0;flex:1 1 100%;font-size:14px}
+.movebar button{flex:1}
+.movebar button{min-height:46px;padding:0 16px;border-radius:10px;border:1px solid #2b5b80;background:#16324a;font:800 16px "Saira Condensed",sans-serif;cursor:pointer}
+.movebar button.ok{background:#2a7fd0;border-color:#2a7fd0;color:#fff}
+body.moving .side,body.moving .card,body.moving .ctl,body.moving .top{display:none!important}
+.card .look{margin:6px 0 0;font-size:14px;color:#cfe3f3}
+.card .look b{color:#fff}
+.card p{margin:6px 0 0;font-size:14px}
+.card ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.card code{background:#1a2530;padding:1px 6px;border-radius:5px;font:700 15px "Saira Condensed",sans-serif;color:#ffd84d;letter-spacing:.06em}
+.card .codebox{margin:10px 0 0;background:#141c24;border:1px solid #26323d;border-radius:10px;padding:10px 12px}
+.card .codebox .big{font:800 28px "Saira Condensed",sans-serif;color:#ffd84d;letter-spacing:.08em}
+.card .codebox small{color:var(--mute);font-size:12px}
+.card details{margin-top:6px;font-size:13.5px}
+.card details summary{cursor:pointer;color:#cfe3f3;font-weight:600;min-height:32px;display:flex;align-items:center}
+.card .acts{display:flex;gap:8px;margin-top:12px}
+.card .acts button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#16202a;font:700 15px "Saira Condensed",sans-serif;cursor:pointer;letter-spacing:.02em}
+.card .acts button.on{background:#1f4a2c;border-color:#3d8a52}
+.card .acts button.w.on{background:#3d2052;border-color:var(--wp)}
+.card .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mute)}
+.credit{position:fixed;left:12px;bottom:8px;font-size:11px;color:#9aa7b3;z-index:3;background:#0b0f13b0;padding:2px 8px;border-radius:6px;max-width:calc(100vw - 380px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){
+ .brand small{display:none}
+ .brand h1{font-size:17px;line-height:.98;letter-spacing:.01em}
+ .brand h1 b{display:block;font-size:19px}
+ .brand h1 small{display:none}
+ .lang{min-width:42px}
+ .side{left:0;right:0;top:auto;bottom:0;width:auto;height:min(64dvh,560px);border-radius:16px 16px 0 0;border-bottom:0;transform:translateY(calc(100% - 58px - env(safe-area-inset-bottom)));transition:transform .25s;padding-bottom:env(safe-area-inset-bottom)}
+ .side.open{transform:none;z-index:7}
+ .grab{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:10px 16px;min-height:58px;font:800 17px "Saira Condensed",sans-serif;cursor:pointer;letter-spacing:.02em}
+ .grab span{color:var(--mute);font:600 13px Saira,sans-serif}
+ .ctl{right:10px;top:auto;bottom:calc(72px + env(safe-area-inset-bottom));transform:none}
+ .card{bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100vw - 72px);max-height:54dvh;padding:12px 14px}
+ .card h2{font-size:24px}
+ .card .pay{font-size:24px;margin:4px 0 0}
+ .credit{bottom:calc(64px + env(safe-area-inset-bottom));max-width:calc(100vw - 80px);font-size:10px}
+}
+</style>
+<aside class="side" id="side">
+ <button class="grab" id="grab"><b data-t="spots"></b><span id="shown"></span></button>
+ <div class="opts">
+  <div><div class="lbl" data-t="when"></div><div class="wchips" id="when"></div></div>
+  <div><div class="lbl" data-t="onch"></div><div class="seg" id="chs"></div></div>
+  <label class="tg"><span data-t="hidelock"></span><input type="checkbox" id="hidelock"></label>
+  <label class="tg"><span data-t="hidefound"></span><input type="checkbox" id="hide"></label>
+  <div class="lbl"><span class="dot" style="background:#5fd17f"></span><span data-t="p_b"></span> &nbsp;<span class="dot" style="background:#f3c84d"></span><span data-t="pa_short"></span> &nbsp;<span class="dot" style="background:#f2849b"></span><span data-t="p_r"></span> &nbsp;<span class="dot" style="background:#4fb3ff"></span><span data-t="p_u"></span></div>
+  <button class="exp" id="exp" hidden></button>
+ </div>
+ <div class="list" id="list"></div>
+ <details class="foot">
+  <summary data-t="footSum"></summary>
+  <h4 data-t="aboutH"></h4>
+  <ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li><li><a id="repgen" target="_blank" rel="noopener" data-t="reportGen"></a></li></ul>
+  <h4 data-t="tipsH"></h4>
+  <ul><li data-th="tip1"></li><li data-th="tip2"></li><li data-th="tip3"></li><li data-th="tip4"></li><li data-th="tip5"></li></ul>
+  <h4 data-t="creditsH"></h4>
+  <p data-th="basemap"></p>
+  <div dir="ltr" style="text-align:left"><p>Coordinates: <a href="https://github.com/rolux/gtadb.org">GTADB and contributors</a> (CC BY 4.0). Safe codes, coordinates and where-to-look notes: <a href="https://gta6safecode.com/">GTA6SafeCode</a> (CC BY 4.0). Payouts and unlocks: <a href="https://alcasthq.com/?p=87542">AlcastHQ</a>, <a href="https://alcasthq.com/gta-6-bank-robbery/">banks</a>, <a href="https://alcasthq.com/gta-6-barn-finds/">barn finds</a>, <a href="https://alcasthq.com/gta-6-tank/">tanks</a>, <a href="https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760">XboxPlay</a>, <a href="https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/">KeenGamer weapons</a>, <a href="https://www.keengamer.com/articles/guides/gta-6-all-golden-car-locations-and-how-to-get-them/">golden cars</a>, <a href="https://thetab.com/2026/11/30/the-10-best-hidden-cars-you-can-get-for-free-in-gta-6-and-where-to-find-them">The Tab</a>, <a href="https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/">fences</a>.</p></div>
+ </details>
+</aside>
+<div class="ctl"><button id="zin" data-ta="zin">+</button><button id="zout" data-ta="zout">−</button><button id="zfit" data-ta="zfit">⤢</button><button id="gowp" class="wp" data-ta="gowp" hidden>⌖</button></div>
+<div class="card" id="card" role="dialog" aria-live="polite"></div>
+<div id="aim"><svg width="60" height="60" viewBox="-30 -30 60 60"><circle r="16" fill="none" stroke="#4fb3ff" stroke-width="3"/><path d="M0-28v18M0 10v18M-28 0h18M10 0h18" stroke="#4fb3ff" stroke-width="3"/><circle r="3" fill="#fff"/></svg></div>
+<div class="movebar" id="movebar"><p id="movetxt"></p><button id="mvcancel" data-t="cancel"></button><button id="mvreset" data-t="reset" hidden></button><button class="ok" id="mvsave" data-t="savePin"></button></div>
+<div class="credit" data-t="credit"></div>
+
+<div id="pv" role="dialog" aria-label="Photo"><img alt=""><div class="bar"><button class="del" data-t="delPhoto"></button><button class="cls" data-t="close"></button></div></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wh"><div class="box"><h2 id="wh">Leonida <b>Money Map</b></h2><div class="sub" data-t="sub"></div><p class="lead" data-t="welcomeLead"></p><ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li></ul><div class="row2"><button data-l="en">English</button><button data-l="he">עברית</button></div><button class="go" data-t="start"></button></div></div>
+<input type="file" id="pfile" accept="image/*" multiple hidden>
+<script>
+{
+const REPO="aharon429/leonida-money-map";
+const I18N={
+en:{
+ sub:"Unofficial GTA VI guide",search:"Search spots, cars, guns, codes…",langBtn:"עב",langName:"עברית",
+ cat_vault:"Vaults",cat_bank:"Banks",cat_loot:"Big scores",cat_gang:"Hideouts",cat_car:"Car buyers",cat_fence:"Fences",cat_side:"Side jobs",cat_rare:"Rare cars",cat_weap:"Weapons",
+ spots:"Spots list",shown:"{n} shown",found:"{a}/{b} found",when:"When can I do it?",anytime:"Anytime",ch:"Ch {n}",chUp:"CH {n}",anyUp:"ANYTIME",
+ onch:"I’m on chapter",chAny:"Any",chDone:"5 / done",hidelock:"Hide what’s still locked for me",hidefound:"Hide spots I’ve marked found",
+ p_b:"exact",p_a:"close (100–200 m)",p_r:"area only",p_u:"fixed by you",pa_short:"close",
+ sendfix:"Send my {n} pin fix|Send my {n} pin fixes",sent:"Opened GitHub. Copied too, just in case",
+ nothing:"Nothing matches.",foundRow:"✓ Found · ",lockedRow:" · locked",code:"Code {c}",
+ upto:"Up to {v}",nopay:"Payout not reported",
+ pin:"Pin: {p}",chapter:"Chapter {n}",security:"Security: {s}",sec_High:"High",sec_Medium:"Medium",sec_Low:"Low",lockedYou:"Locked for you",
+ look:"Look for:",exact:"Exact spot in-game:",safeDoor:"Safe / door code",safe:"Safe code",safeRandom:"Changes every save: take it from staff, a note or the office PC",
+ safeWhere:"Where the safe is",codeFrom:"Where the code comes from",codeInfo:"Code info:",
+ markFound:"Mark found",isFound:"✓ Found",wpt:"Waypoint",wptOn:"⌖ Waypoint",fix:"Fix pin",refix:"Re-fix pin",report:"⚑ Report a problem with this spot",
+ cu_dot:"Close-up · the dot is the spot",cu_ring:"Close-up · search inside the ring",wide:"≈{n} wide",addPhoto:"＋ Add photo",gallery:"from your gallery",saved:"{n} saved",
+ webPics:"🔎 Find pictures online",photoTip:"Tip: take a screenshot on Xbox, then save it to your phone from the Xbox app (Captures). Your photos stay on this phone only.",
+ delPhoto:"Delete photo",close:"Close",
+ moveHint:"Drag the map until the crosshair sits on the exact spot, then tap Save.",moving:"Fixing “{n}”: drag the map until the crosshair sits on the exact spot, then tap Save.",
+ cancel:"Cancel",reset:"Reset",savePin:"Save pin",
+ zin:"Zoom in",zout:"Zoom out",zfit:"Show whole map",gowp:"Go to waypoint",
+ credit:"Map: Yanis v18 community map via GTADB, CC BY 4.0 (recoloured) · Pins: GTADB, GTA6SafeCode · Unofficial fan map",
+ footSum:"About, tips + credits",
+ aboutH:"About",
+ about1:"Fan-made and free. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. GTA and Grand Theft Auto are their trademarks.",
+ about2:"Spot cards name story missions, which can count as light spoilers. Nothing past Chapter 4.",
+ about3:"Your found marks, pin fixes and photos stay on this device. Nothing is sent anywhere unless you open a GitHub report.",
+ reportGen:"Report a problem or suggest a spot",
+ tipsH:"Tips",
+ tip1:"<b>Green</b> pins are on the building itself. <b>Amber</b> pins are within about 100–200 m. <b>Red</b> pins only mark the area guides name. <b>Blue</b> pins are ones you fixed yourself.",
+ tip2:"For amber and red pins, open the in-game map at the same streets: the card’s “in-game” line says which icon or menu shows the exact spot. Then tap <b>Fix pin</b> to lock it in, and send your fixes so everyone gets them.",
+ tip3:"Cash on you caps at $20,000 and is lost if you’re wasted. Bank it with BuckMe.",
+ tip4:"Loot only becomes money at a fence: Tyrone for drugs, Yasmani for jewelry and marked bills.",
+ tip5:"Bank safe codes change every save. Get them from staff at gunpoint, a sticky note or the office computer.",
+ creditsH:"Credits",
+ basemap:"Basemap: Yanis v18 GTA VI Community Map via {gtadb} ({cc}), recoloured, with the legend panel removed. It’s a fan-drawn map, not Rockstar’s, so small offsets are possible.",
+ welcomeLead:"Money spots, rare cars and weapons on one map. Keep it open on your phone while you play.",
+ start:"Start",
+ FIND_vault:"Robbery targets show their own icon on the in-game map. Zoom in on this pin’s streets to find the branch.",
+ FIND_gang:"Shows as a Robbery Opportunity marker on the in-game map, and its pause-menu Robberies entry includes the location.",
+ FIND_fence:"Green icon with his initials on the in-game map. He’s also in the Index under Robberies → Drop-offs.",
+ FIND_rare:"Pause menu → Standout vehicles lists where it’s parked.",
+ SELL_bank:"Marked bills → <b>Yasmani</b> (needs the Dye Pack Jammer).",
+ SELL_gang:"Drugs → <b>Tyrone</b> pays best (Ch 3+). Earlier: Dunk (Ch 2), Brian or Donnie (Ch 1).",
+ SELL_loot:"Jewelry → <b>Yasmani</b>. Drugs → <b>Tyrone</b>.",
+ SELL_jewel:"Jewelry → <b>Yasmani</b> pays best.",SELL_teddy:"Drugs → <b>Tyrone</b> pays best once you reach Vice City.",
+ copyBlocked:"Copying was blocked here. Press and hold the text, Select all, Copy, then paste it into a GitHub issue.",yourFixes:"YOUR PIN FIXES"
+},
+he:{
+ sub:"מדריך לא רשמי ל־GTA VI",search:"חיפוש מקומות, רכבים, נשקים, קודים…",langBtn:"EN",langName:"English",
+ cat_vault:"כספות",cat_bank:"בנקים",cat_loot:"שלל גדול",cat_gang:"מחבואים",cat_car:"קוני רכבים",cat_fence:"סוחרי שלל",cat_side:"עבודות צד",cat_rare:"רכבים נדירים",cat_weap:"נשקים",
+ spots:"רשימת מקומות",shown:"{n} מוצגים",found:"{a}/{b} נמצאו",when:"מתי אפשר לעשות את זה?",anytime:"בכל זמן",ch:"פרק {n}",chUp:"פרק {n}",anyUp:"בכל זמן",
+ onch:"אני בפרק",chAny:"הכל",chDone:"5+",hidelock:"הסתר מה שעוד נעול אצלי",hidefound:"הסתר מקומות שסימנתי שמצאתי",
+ p_b:"מדויק",p_a:"קרוב (100–200 מ׳)",p_r:"אזור בלבד",p_u:"תוקן על ידך",pa_short:"קרוב",
+ sendfix:"שלחו את תיקון הסיכה שלי|שלחו את {n} תיקוני הסיכות שלי",sent:"נפתח GitHub. הטקסט גם הועתק, ליתר ביטחון",
+ nothing:"אין תוצאות.",foundRow:"✓ נמצא · ",lockedRow:" · נעול",code:"קוד {c}",
+ upto:"עד {v}",nopay:"אין דיווח על תשלום",
+ pin:"סיכה: {p}",chapter:"פרק {n}",security:"אבטחה: {s}",sec_High:"גבוהה",sec_Medium:"בינונית",sec_Low:"נמוכה",lockedYou:"עדיין נעול אצלך",
+ look:"מה לחפש:",exact:"המקום המדויק במשחק:",safeDoor:"קוד כספת / דלת",safe:"קוד כספת",safeRandom:"משתנה בכל שמירה: קחו אותו מעובד, מפתק או ממחשב המשרד",
+ safeWhere:"איפה הכספת",codeFrom:"מאיפה הקוד",codeInfo:"מידע על הקוד:",
+ markFound:"סמנו שמצאתי",isFound:"✓ נמצא",wpt:"נקודת ציון",wptOn:"⌖ נקודת ציון",fix:"תקנו סיכה",refix:"תקנו שוב",report:"⚑ דווחו על בעיה במקום הזה",
+ cu_dot:"תקריב · הנקודה היא המקום",cu_ring:"תקריב · חפשו בתוך העיגול",wide:"רוחב ≈{n}",addPhoto:"＋ הוסיפו תמונה",gallery:"מהגלריה",saved:"{n} שמורות",
+ webPics:"🔎 חיפוש תמונות ברשת",photoTip:"טיפ: צלמו צילום מסך ב־Xbox ושמרו אותו לטלפון דרך אפליקציית Xbox (בלשונית <bdi>Captures</bdi>). התמונות נשמרות רק בטלפון הזה.",
+ delPhoto:"מחקו תמונה",close:"סגירה",
+ moveHint:"גררו את המפה עד שהכוונת על המקום המדויק, ואז לחצו שמירה.",moving:"מתקנים את “{n}”: גררו את המפה עד שהכוונת על המקום המדויק, ואז לחצו שמירה.",
+ cancel:"ביטול",reset:"איפוס",savePin:"שמירת סיכה",
+ zin:"הגדלה",zout:"הקטנה",zfit:"כל המפה",gowp:"לנקודת הציון",
+ credit:"מפה: מפת הקהילה Yanis v18 דרך GTADB, ‏CC BY 4.0 (צבעים שונו) · סיכות: GTADB, ‏GTA6SafeCode · מפת מעריצים לא רשמית",
+ footSum:"אודות, טיפים וקרדיטים",
+ aboutH:"אודות",
+ about1:"נבנה על ידי מעריצים ובחינם. לא קשור ל־Rockstar Games או ל־Take-Two Interactive ולא מאושר על ידן. GTA ו־Grand Theft Auto הם סימני מסחר שלהן.",
+ about2:"הכרטיסים מזכירים שמות של משימות בסיפור, וזה יכול להיחשב ספוילר קל. אין שום דבר אחרי פרק 4.",
+ about3:"הסימונים, תיקוני הסיכות והתמונות שלכם נשמרים רק במכשיר הזה. שום דבר לא נשלח, אלא אם תפתחו דיווח ב־GitHub.",
+ reportGen:"דווחו על בעיה או הציעו מקום",
+ tipsH:"טיפים",
+ tip1:"סיכות <b>ירוקות</b> נמצאות על הבניין עצמו. סיכות <b>כתומות</b> במרחק של בערך 100–200 מ׳. סיכות <b>אדומות</b> מסמנות רק את האזור שהמדריכים מציינים. סיכות <b>כחולות</b> הן כאלה שתיקנתם בעצמכם.",
+ tip2:"בסיכות כתומות ואדומות, פתחו את המפה במשחק באותם רחובות: השורה „במשחק” בכרטיס אומרת איזה סמל או תפריט מראה את המקום המדויק. אחר כך לחצו <b>תקנו סיכה</b>, ושלחו את התיקונים כדי שכולם יקבלו אותם.",
+ tip3:"מזומן עליכם מוגבל ל־$20,000 והולך לאיבוד אם אתם מתים. הפקידו אותו ב־<bdi>BuckMe</bdi>.",
+ tip4:"שלל הופך לכסף רק אצל סוחר שלל: <bdi>Tyrone</bdi> לסמים, <bdi>Yasmani</bdi> לתכשיטים ולשטרות מסומנים.",
+ tip5:"קודי כספות בבנקים משתנים בכל שמירה. קחו אותם מעובד באיום נשק, מפתק דביק או ממחשב המשרד.",
+ creditsH:"קרדיטים",
+ basemap:"מפת בסיס: <bdi>Yanis v18 GTA VI Community Map</bdi> דרך {gtadb} ({cc}), עם צבעים חדשים ובלי לוח המקרא. זו מפה שמעריצים ציירו, לא של Rockstar, אז ייתכנו סטיות קטנות.",
+ welcomeLead:"מקומות לכסף, רכבים נדירים ונשקים במפה אחת. השאירו אותה פתוחה בטלפון בזמן שאתם משחקים.",
+ start:"להתחיל",
+ FIND_vault:"מטרות שוד מופיעות עם סמל משלהן במפה במשחק. הגדילו על הרחובות של הסיכה כדי למצוא את הסניף.",
+ FIND_gang:"מופיע כסמן <bdi>Robbery Opportunity</bdi> במפה במשחק, והמיקום מופיע גם בתפריט ההשהיה תחת <bdi>Robberies</bdi>.",
+ FIND_fence:"סמל ירוק עם ראשי התיבות שלו במפה במשחק. הוא מופיע גם ב־<bdi>Index</bdi> תחת <bdi>Robberies</bdi> ← <bdi>Drop-offs</bdi>.",
+ FIND_rare:"תפריט ההשהיה ← <bdi>Standout vehicles</bdi> מראה איפה הרכב חונה.",
+ SELL_bank:"שטרות מסומנים ← <b>Yasmani</b> (צריך את <bdi>Dye Pack Jammer</bdi>).",
+ SELL_gang:"סמים ← <b>Tyrone</b> משלם הכי טוב (פרק 3 והלאה). לפני כן: <bdi>Dunk</bdi> (פרק 2), <bdi>Brian</bdi> או <bdi>Donnie</bdi> (פרק 1).",
+ SELL_loot:"תכשיטים ← <b>Yasmani</b>. סמים ← <b>Tyrone</b>.",
+ SELL_jewel:"תכשיטים ← <b>Yasmani</b> משלם הכי טוב.",SELL_teddy:"סמים ← <b>Tyrone</b> משלם הכי טוב אחרי שמגיעים ל־<bdi>Vice City</bdi>.",
+ copyBlocked:"ההעתקה נחסמה כאן. לחצו לחיצה ארוכה על הטקסט, בחרו הכל, העתיקו והדביקו בדיווח ב־GitHub.",yourFixes:"תיקוני הסיכות שלכם"
+}};
+let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem("lmap-lang"));if(s=="en"||s=="he")return s}catch(e){}return /^he|^iw/i.test(navigator.language||"")?"he":"en"})();
+function t(key,vars){let s=(I18N[LANG][key]??I18N.en[key]??key);if(s.includes("|")){const [one,many]=s.split("|");s=vars&&vars.n==1?one:many}if(vars)for(const v in vars)s=s.split("{"+v+"}").join(vars[v]);return s}
+
+const C={
+ vault:{n:"Vaults",c:"#f5c518",g:"$"},
+ bank:{n:"Banks",c:"#f08a24",g:"$"},
+ loot:{n:"Big scores",c:"#b36bff",g:"★"},
+ gang:{n:"Hideouts",c:"#e5484d",g:"✕"},
+ car:{n:"Car buyers",c:"#24c6b0",g:"$"},
+ fence:{n:"Fences",c:"#3d9cf5",g:"⇄"},
+ side:{n:"Side jobs",c:"#86d14a",g:"◆"},
+ rare:{n:"Rare cars",c:"#ff5fa2",g:"car"},
+ weap:{n:"Weapons",c:"#d9dfe5",g:"gun"}
+};
+const VAULT="Ch 4 · after optional mission “That’s Where The Money Is…”";
+const SMALL="Ch 3 · after “Credit Check” (gives Dye Pack Jammer)";
+const D=[
+/*DATA*/
+];
+const EX=/*EXTRA*/;
+const TILES=new Set(/*TILES*/);
+const REG=[["Mount Kalaga N.P.",-3234,6900,0],["Lummox County",-4400,7700,1],["Port Gellhorn",-6473,4350,0],["Kelly County",-5300,2650,1],["Ambrosia",-2958,4560,0],["Lake Leonida",-1975,4732,1],["Leonard County",-600,3250,1],["Waning Sands",-24,3785,1],["Belville",-1319,2872,2],["Emerald Springs",-3997,2527,2],["Grassrivers",-3900,-3950,0],["Watson Bay",-4968,-3239,1],["Capri",-6842,217,0],["Vice City",-1000,2650,0],["Vice Beach",2350,1500,1],["Hamlet",-2662,-3274,0],["Leonida Keys",-4400,-7050,0],["Key Lento",-2444,-5850,1],["Mile Zero A.S.",-6956,-6750,1],["Southwind",-6300,-6300,2],["Sharktooth I.",156,5520,2],["Big Pine",-5333,-1650,2],["Bonanza",-3984,8453,2],["Grayson",-5550,6850,2],["Atlantic Ocean",4300,-2500,0],["Gulf of Leonida",-9600,1000,0]];
+const DIS=[["Balsero",-2249,559],["Little Cuba",-1183,100],["La Perle",-907,1493],["Stockyard",-344,1797],["Southside",-1783,-2060],["Tequesta",-881,-1074],["Downtown",-651,-145],["Ocean Beach",1730,763],["Washington Beach",1859,1870],["Rockridge",-1246,821],["Crosstown",-648,1163],["Salton",-1419,-571],["Decor District",-246,2204],["Bayside",-380,1027],["Peacock Bay",-1216,-1884],["Starfish Island",744,467],["Rialto Islands",513,1256],["Catalan Key",-266,-1896],["VCIA",-2153,-569],["Port Vice City",1250,-500]];
+
+const $=s=>document.querySelector(s);
+const svg=$("#map"),world=$("#world"),tilesG=$("#tiles"),pinsG=$("#pins"),labG=$("#labels"),stage=$("#stage");
+const NS="http://www.w3.org/2000/svg";
+const FONT=`font-family="'Saira Condensed','Arial Narrow',sans-serif"`;
+const fmt=v=>v>=1000?"$"+(Math.round(v/100)/10).toString().replace(/\.0$/,"")+"K":"$"+v;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val=d=>d.hi||d.lo||0;
+const pay=d=>(d.txt&&L(d.txt))||(d.hi&&d.lo?fmt(d.lo)+"–"+fmt(d.hi):d.lo?fmt(d.lo)+"+":d.hi?t("upto",{v:fmt(d.hi)}):t("nopay"));
+const money=d=>val(d)>0;
+const PREC={b:["exact","#5fd17f"],a:["close","#f3c84d"],r:["area only","#f2849b"],u:["fixed by you","#4fb3ff"]};
+const FIND=new Proxy({},{get:(o,k)=>({vault:t("FIND_vault"),bank:t("FIND_vault"),gang:t("FIND_gang"),fence:t("FIND_fence"),rare:t("FIND_rare")})[k]});
+const SELL=new Proxy({},{get:(o,k)=>({vault:t("SELL_bank"),bank:t("SELL_bank"),gang:t("SELL_gang"),loot:t("SELL_loot")})[k]});
+const catN=k=>t("cat_"+k);
+const FIND_={vault:"Robbery targets show their own icon on the in-game map. Zoom in on this pin’s streets to find the branch.",bank:"Robbery targets show their own icon on the in-game map. Zoom in on this pin’s streets to find the branch.",gang:"Shows as a Robbery Opportunity marker on the in-game map, and its pause-menu Robberies entry includes the location.",fence:"Green icon with his initials on the in-game map. He’s also in the Index under Robberies → Drop-offs.",rare:"Pause menu → Standout vehicles lists where it’s parked."};
+const SELL_={vault:"Marked bills → <b>Yasmani</b> (needs the Dye Pack Jammer).",bank:"Marked bills → <b>Yasmani</b> (needs the Dye Pack Jammer).",gang:"Drugs → <b>Tyrone</b> pays best (Ch 3+). Earlier: Dunk (Ch 2), Brian or Donnie (Ch 1).",loot:"Jewelry → <b>Yasmani</b>. Drugs → <b>Tyrone</b>."};
+const NEAR={"Tyrone":"Just northwest of the Jack of Hearts strip club, south La Perle","Randy – Leonida Auto World":"By the SR-25 bus stop and a gas station, a short walk east of the Tisha-Wocka Flea Market","Donnie":"His trailer is just west of Three Sheets Liquor on Sunbelt Hwy","Moses’ garage":"Watkins Auto Parts, on Cavalry St right by US-9","Yasmani":"Vape & Smoke Shop, Little Cuba. Go through the Staff Only door at the back","Brian":"Brian’s Lockup, southern Key Lento"};
+const FCAT={car:"fence"};
+const WHEN=/*WHEN*/;
+const HE=/*HE*/;
+const DIRS={north:"צפונית",south:"דרומית",east:"מזרחית",west:"מערבית",northeast:"צפון־מזרחית",northwest:"צפון־מערבית",southeast:"דרום־מזרחית",southwest:"דרום־מערבית"};
+const L=s=>LANG=="he"&&s&&HE[s]||s;
+function Lnear(s){if(LANG!="he"||!s)return s;if(HE[s])return HE[s];let m=s.match(/^At (.+)$/);if(m)return "ב־"+m[1];m=s.match(/^(\d+) m (\w+) of (.+)$/);if(m&&DIRS[m[2]])return `${m[1]} מ׳ ${DIRS[m[2]]} ל־${m[3]}`;return s}
+const LAT=/([A-Za-z][A-Za-z0-9'’!&.,:#\-–+\/ ]*[A-Za-z0-9!’'])/;
+function HT(s){s=String(s??"");if(LANG!="he")return esc(s).replace(/&lt;code&gt;(\d+)&lt;\/code&gt;/g,"<code>$1</code>");return s.split(/(<code>\d+<\/code>)/).map(p=>/^<code>\d+<\/code>$/.test(p)?p:p.split(LAT).map((q,i)=>i%2?`<bdi>${esc(q)}</bdi>`:esc(q)).join("")).join("")}
+const DA=()=>LANG=="he"?'dir="rtl"':'dir="auto"';
+let fixes={};try{fixes=JSON.parse(localStorage.getItem("lmap-fix"))||{}}catch(e){}
+D.forEach((d,i)=>{d.i=i;d.id=d.n.toLowerCase().replace(/[^a-z0-9]+/g,"-");const e=EX[d.n]||{};if(e.g){d.x=e.g[0];d.y=-e.g[1]}Object.assign(d,{p:e.p||"r",near:NEAR[d.n]||e.near,code:e.code,where:e.where,clue:e.clue,src:e.src,ox:d.x,oy:d.y,op:e.p||"r"});const f=fixes[d.id];if(f){d.x=f[0];d.y=-f[1];d.p="u"}const w=WHEN[d.n];if(w){d.ch=w[0];d.any=!!w[1];d.u=w[2]}d.wk=d.any?"any":"c"+d.ch});
+
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let found=new Set(store.get("lmap-found",[])),wp=store.get("lmap-wp",null);
+let whenOn=Object.assign({any:true,c1:true,c2:true,c3:true,c4:true},store.get("lmap-when",{})),hideLock=!!store.get("lmap-hidelock",false);
+let on=Object.fromEntries(Object.keys(C).map(k=>[k,true])),chap=+store.get("lmap-ch",0),hideFound=!!store.get("lmap-hide",false),q="",sel=-1;
+let W=0,H=0,base=0.05,k=0.05,tx=0,ty=0;
+const KMAX=2.4;
+
+function glyph(cat,r,fg){const g=C[cat].g;
+ if(g=="car")return `<path transform="scale(${r/9})" d="M-6.5 2.5v-2l1.6-3.6c.3-.6.8-.9 1.4-.9h7c.6 0 1.1.3 1.4.9L6.5.5v2a1 1 0 0 1-1 1h-.6a1.3 1.3 0 0 1-2.6 0h-4.6a1.3 1.3 0 0 1-2.6 0h-.6a1 1 0 0 1-1-1zM-4.4-.2h8.8l-1.1-2.5h-6.6z" fill="${fg}"/>`;
+ if(g=="gun")return `<g transform="scale(${r/9})" fill="none" stroke="${fg}" stroke-width="1.7"><circle r="4.2"/><path d="M0-7V-2M0 2V7M-7 0H-2M2 0H7"/></g>`;
+ return `<text y="${r*.36}" text-anchor="middle" ${FONT} font-weight="800" font-size="${r*1.15}" fill="${fg}">${g}</text>`}
+function blip(cat,r,ring){const c=C[cat].c;return `<circle r="${r+1.5}" fill="#05080b"/><circle r="${r}" fill="${c}" stroke="${ring||"#05080b"}" stroke-width="${ring?2.5:1}"/>${glyph(cat,r*.95,"#0b0f13")}`}
+
+function topUI(){$("#cats").innerHTML=Object.entries(C).map(([key,c])=>`<button class="chip${key=="rare"?" sep":""}" aria-pressed="${on[key]}" data-k="${key}"><svg width="26" height="26" viewBox="-13 -13 26 26">${blip(key,10.5)}</svg>${catN(key)} <small>${D.filter(d=>d.cat==key).length}</small></button>`).join("");
+$("#chs").innerHTML=[[t("chAny"),0],["1",1],["2",2],["3",3],["4",4],[t("chDone"),5]].map(([l,v])=>`<button aria-pressed="${v==chap}" data-v="${v}"><bdi>${l}</bdi></button>`).join("")}
+topUI();
+$("#hide").checked=hideFound;$("#hidelock").checked=hideLock;
+const WL=()=>[["any",t("anytime")],["c1",t("ch",{n:1})],["c2",t("ch",{n:2})],["c3",t("ch",{n:3})],["c4",t("ch",{n:4})]];
+function whenUI(force){if(!force&&$("#when").children.length){[...$("#when").children].forEach(b=>b.setAttribute("aria-pressed",whenOn[b.dataset.w]));return}$("#when").innerHTML=WL().map(([k,l])=>`<button class="wchip ${k=="any"?"any":"ch"}" aria-pressed="${whenOn[k]}" data-w="${k}">${l}<small>${D.filter(d=>d.wk==k).length}</small></button>`).join("")}
+whenUI();
+
+const visible=d=>on[d.cat]&&whenOn[d.wk]&&!(hideLock&&locked(d))&&(!hideFound||!found.has(d.id))&&(!q||(d.n+" "+d.a+" "+L(d.a)+" "+(d.txt?L(d.txt):"")+" "+L(d.tag||"")+" "+C[d.cat].n+" "+catN(d.cat)+" "+(d.tag||"")+" "+(d.code||"")).toLowerCase().includes(q));
+const locked=d=>chap&&!d.any&&d.ch>chap;
+
+function list(){
+ const rows=D.filter(visible).sort((a,b)=>(locked(a)-locked(b))||(found.has(a.id)-found.has(b.id))||val(b)-val(a)||a.cat.localeCompare(b.cat)||a.n.localeCompare(b.n));
+ $("#shown").textContent=t("shown",{n:rows.length});
+ $("#list").innerHTML=rows.map(d=>`<button class="row${d.i==sel?" on":""}${locked(d)?" lock":""}${found.has(d.id)?" got":""}" data-i="${d.i}"><svg width="28" height="28" viewBox="-14 -14 28 28">${blip(d.cat,11)}</svg><span><b dir="auto">${esc(d.n)}</b><small><span class="dot" style="background:${PREC[d.p][1]}"></span><span class="tag ${d.any?"any":"ch"}">${d.any?t("anyUp"):t("chUp",{n:d.ch})}</span>${found.has(d.id)?t("foundRow"):""}<bdi>${esc(L(d.a))}</bdi>${locked(d)?t("lockedRow"):""}</small></span><em class="${money(d)?"":"t"}"><bdi>${esc(d.code&&!/Random/.test(d.code)&&!money(d)?t("code",{c:d.code}):pay(d).split(" ·")[0])}</bdi></em></button>`).join("")||`<p style="padding:16px;color:var(--mute)">${t("nothing")}</p>`;
+ $("#prog").textContent=t("found",{a:found.size,b:D.length});
+}
+
+const mob=()=>W<=860;
+function area(){return mob()?{x:0,y:110,w:W,h:H-170}:{x:0,y:100,w:W-350,h:H-110}}
+function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const a=area();base=Math.min(a.w/11800,a.h/17000)}
+function fit(){size();const a=area();k=base;tx=a.x+a.w/2+2850*k;ty=a.y+a.h/2+1100*k;draw()}
+function center(){const a=area(),cardUp=$("#card").classList.contains("show");return [a.x+a.w/2,mob()?(cardUp?a.y+H*.13:a.y+a.h*.42):a.y+a.h*.5]}
+
+const tileEl=new Map();let lvl=0;const DPR=Math.min(3,window.devicePixelRatio||1);
+function tiles(){
+ const res=k*DPR;
+ if(res<0.14)return;
+ const L2=res>0.55?1:res>0.27?2:3;
+ if(L2!==lvl){lvl=L2;tileEl.forEach((im,id)=>im.setAttribute("href",`t${lvl}/${id}.webp`))}
+ const x0=(-tx)/k,y0=(-ty)/k,x1=(W-tx)/k,y1=(H-ty)/k;
+ const c0=Math.max(0,Math.floor((x0+11264)/1024)),c1=Math.min(14,Math.floor((x1+11264)/1024)),r0=Math.max(0,Math.floor((y0+11264)/1024)),r1=Math.min(19,Math.floor((y1+11264)/1024));
+ for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const id=c+"_"+r;if(tileEl.has(id)||!TILES.has(id))continue;
+  const im=document.createElementNS(NS,"image");im.setAttribute("href",`t${lvl}/${id}.webp`);im.setAttribute("x",-11264+c*1024);im.setAttribute("y",-11264+r*1024);im.setAttribute("width",1024.6);im.setAttribute("height",1024.6);im.setAttribute("preserveAspectRatio","none");tilesG.appendChild(im);tileEl.set(id,im)}
+}
+
+function draw(){
+ world.setAttribute("transform",`translate(${tx},${ty}) scale(${k})`);
+ tiles();
+ const z=k/base,L=[];
+ REG.forEach(([t,x,gy,tier])=>{if(z>=[0,1.8,3.5][tier]){const y=-gy,sea=/Ocean|Gulf/.test(t),cap=tier==0&&!sea;if(t=="Vice City"&&k>0.16)return;L.push(`<text x="${x*k+tx}" y="${y*k+ty}" text-anchor="middle" ${FONT} font-weight="700" font-size="${cap?15:13}" letter-spacing="${cap?1.2:.4}" fill="${sea?"#5f7f98":cap?"#eef1f3":"#c9d1d8"}" stroke="#0b0f13" stroke-width="${sea?0:3.2}" paint-order="stroke" pointer-events="none">${sea?t:cap?t.toUpperCase():t}</text>`)}});
+ if(k>=0.16)DIS.forEach(([t,x,gy])=>L.push(`<text x="${x*k+tx}" y="${-gy*k+ty}" text-anchor="middle" ${FONT} font-weight="700" font-size="12.5" letter-spacing=".6" fill="#e3e8ec" stroke="#0b0f13" stroke-width="3.2" paint-order="stroke" opacity=".85" pointer-events="none">${t.toUpperCase()}</text>`));
+ labG.innerHTML=L.join("");
+ const pts=D.filter(visible).map(d=>({d,sx:d.x*k+tx,sy:d.y*k+ty})).filter(p=>p.sx>-40&&p.sy>-40&&p.sx<W+40&&p.sy<H+40);
+ pts.sort((a,b)=>(b.d.i==sel)-(a.d.i==sel)||val(b.d)-val(a.d));
+ const cl=[],R=k>0.5?0:20;
+ for(const p of pts){const c=R&&p.d.i!=sel&&cl.find(c=>c.m[0].d.i!=sel&&Math.hypot(c.sx-p.sx,c.sy-p.sy)<R);if(c)c.m.push(p);else cl.push({sx:p.sx,sy:p.sy,m:[p]})}
+ let out=cl.map(c=>{
+  if(c.m.length>1){const n=c.m.length,top=c.m[0].d,r=13+Math.min(n,20)*.45;
+   return `<g class="pin" data-c="${c.m.map(p=>p.d.i).join(",")}" transform="translate(${c.sx},${c.sy})" style="cursor:pointer"><circle r="${r+10}" fill="transparent"/><circle r="${r+2}" fill="#05080b"/><circle r="${r}" fill="#141b22" stroke="${C[top.cat].c}" stroke-width="3"/><text y="4.5" text-anchor="middle" ${FONT} font-weight="800" font-size="14" fill="#fff">${n}</text></g>`}
+  const d=c.m[0].d,r=money(d)?8.5+5*Math.sqrt(Math.min(val(d),205000)/205000):9,s=d.i==sel,got=found.has(d.id);
+  const lab=(s||k>0.5)?`<text x="${r+6}" y="4.5" ${FONT} font-weight="700" font-size="13.5" fill="#fff" stroke="#05080b" stroke-width="3.5" paint-order="stroke">${esc(d.n)}</text>`:"";
+  const halo=d.p=="r"&&(s||k>0.3)?`<circle r="${Math.max(r+6,250*k)}" fill="#f2849b14" stroke="#f2849b" stroke-opacity=".5" stroke-dasharray="4 4"/>`:"";
+  return `<g class="pin" data-i="${d.i}" transform="translate(${c.sx},${c.sy})" opacity="${locked(d)?.35:got?.55:1}" style="cursor:pointer"><circle r="${r+10}" fill="transparent"/>${halo}${s?`<circle r="${r+9}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`:""}${blip(d.cat,r,s?"#fff":d.p=="u"?"#4fb3ff":0)}${got?`<circle cx="${r*.75}" cy="${-r*.75}" r="5.5" fill="#3fbf63" stroke="#05080b" stroke-width="1.5"/><path transform="translate(${r*.75},${-r*.75})" d="M-2.6 0l1.8 1.8 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.6"/>`:""}${lab}</g>`}).join("");
+ if(wp!=null&&D[wp]){const d=D[wp],x=d.x*k+tx,y=d.y*k+ty;out=`<g transform="translate(${x},${y})" pointer-events="none"><circle r="22" fill="none" stroke="var(--wp)" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M0-36v18" stroke="var(--wp)" stroke-width="2.5"/><path d="M0-36h12l-3 4 3 4H0z" fill="var(--wp)"/></g>`+out}
+ pinsG.innerHTML=out;
+ $("#gowp").hidden=wp==null;
+}
+
+const clampK=v=>Math.max(base*.7,Math.min(KMAX,v));
+function zoomAt(px,py,f){const nk=clampK(k*f);tx=px-(px-tx)*nk/k;ty=py-(py-ty)*nk/k;k=nk;draw()}
+let anim=0;
+function fly(x,y,k1){cancelAnimationFrame(anim);k1=clampK(k1);const [cx,cy]=center(),k0=k,tx0=tx,ty0=ty,tx1=cx-x*k1,ty1=cy-y*k1,t0=performance.now(),dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:500;
+ const step=t=>{let p=Math.min(1,(t-t0)/dur);p=p<.5?2*p*p:1-(-2*p+2)**2/2;const kk=k0*Math.pow(k1/k0,p);const f=(kk-k0)/((k1-k0)||1);k=kk;tx=tx0+(tx1-tx0)*(k1==k0?p:f);ty=ty0+(ty1-ty0)*(k1==k0?p:f);draw();if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+const focusK=d=>d.p=="r"?0.28:0.55;
+
+function closeup(d){
+ const S=d.p=="r"?1500:d.p=="a"?560:320,w=S,h=S*.5,x0=d.x-w/2,y0=d.y-h/2,lv=d.p=="r"?2:1,u=w/360;
+ let im="";const c0=Math.floor((x0+11264)/1024),c1=Math.floor((x0+w+11264)/1024),r0=Math.floor((y0+11264)/1024),r1=Math.floor((y0+h+11264)/1024);
+ for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const id=c+"_"+r;if(TILES.has(id))im+=`<image href="t${lv}/${id}.webp" x="${-11264+c*1024}" y="${-11264+r*1024}" width="1024.6" height="1024.6" preserveAspectRatio="none"/>`}
+ const col=C[d.cat].c,ring=d.p=="b"||d.p=="u"?"":`<circle cx="${d.x}" cy="${d.y}" r="${d.p=="r"?250:150}" fill="${PREC[d.p][1]}1a" stroke="${PREC[d.p][1]}" stroke-width="${2*u}" stroke-dasharray="${6*u} ${5*u}"/>`;
+ return `<svg class="zi" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Close-up map of ${esc(d.n)}">${im}${ring}<circle cx="${d.x}" cy="${d.y}" r="${13*u}" fill="none" stroke="#fff" stroke-width="${2.5*u}"/><circle cx="${d.x}" cy="${d.y}" r="${6*u}" fill="${col}" stroke="#05080b" stroke-width="${2*u}"/></svg>`}
+function pics(d){const qy=encodeURIComponent(`GTA 6 ${d.n.replace(/[–—(].*$/,"").trim()} ${d.a.split(",")[0]}`);
+ return `<div class="pics">${closeup(d)}<div class="cap"><span>${d.p=="b"||d.p=="u"?t("cu_dot"):t("cu_ring")}</span><span>${t("wide",{n:d.p=="r"?(LANG=="he"?"1.5 ק״מ":"1.5 km"):d.p=="a"?(LANG=="he"?"560 מ׳":"560 m"):(LANG=="he"?"320 מ׳":"320 m")})}</span></div>
+ <div class="strip" id="strip"><button class="add" data-act="add">${t("addPhoto")}<small>${t("gallery")}</small></button></div>
+ <a class="web" href="https://www.google.com/search?tbm=isch&q=${qy}" target="_blank" rel="noopener">${t("webPics")}</a>
+ <p class="tip">${t("photoTip")}</p></div>`}
+const PDB=(()=>{let db=null;const mem=[];
+ const o=()=>db?Promise.resolve(db):new Promise((res,rej)=>{try{const r=indexedDB.open("lmap-photos",1);r.onupgradeneeded=()=>{const s=r.result.createObjectStore("p",{keyPath:"k"});s.createIndex("s","s")};r.onsuccess=()=>res(db=r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+ const tx=(mode,fn)=>o().then(d=>new Promise((res,rej)=>{const t=d.transaction("p",mode);const out=fn(t.objectStore("p"));t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error)}));
+ return{
+  add:(s,blob)=>{const rec={k:s+"|"+Date.now()+"|"+Math.random().toString(36).slice(2,6),s,blob,t:Date.now()};return tx("readwrite",st=>{st.put(rec)}).catch(()=>{mem.push(rec)})},
+  get:s=>tx("readonly",st=>st.index("s").getAll(s)).then(r=>(r||[]).concat(mem.filter(m=>m.s==s))).catch(()=>mem.filter(m=>m.s==s)),
+  del:k=>{const i=mem.findIndex(m=>m.k==k);if(i>-1)mem.splice(i,1);return tx("readwrite",st=>{st.delete(k)}).catch(()=>{})}}})();
+let photoURLs=[],viewing=null;
+async function loadPhotos(d){const id=d.id,rows=await PDB.get(id);if(sel<0||D[sel].id!=id)return;
+ photoURLs.forEach(u=>URL.revokeObjectURL(u));photoURLs=[];const s=$("#strip");if(!s)return;
+ rows.sort((a,b)=>b.t-a.t);
+ s.innerHTML=rows.map(r=>{const u=URL.createObjectURL(r.blob);photoURLs.push(u);return `<button class="ph" data-k="${r.k}" data-u="${u}" style="background-image:url('${u}')" aria-label="Open photo"></button>`}).join("")+`<button class="add" data-act="add">${t("addPhoto")}<small>${rows.length?t("saved",{n:rows.length}):t("gallery")}</small></button>`}
+async function shrink(file){try{const bm=await createImageBitmap(file);const m=1600/Math.max(bm.width,bm.height),sc=Math.min(1,m);const cv=document.createElement("canvas");cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext("2d").drawImage(bm,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(b=>r(b||file),"image/jpeg",.82))}catch(e){return file}}
+$("#pfile").onchange=async e=>{const d=D[sel];if(!d)return;for(const f of e.target.files){await PDB.add(d.id,await shrink(f))}e.target.value="";loadPhotos(d)};
+$("#pv .cls").onclick=()=>{$("#pv").classList.remove("on");viewing=null};
+$("#pv .del").onclick=async()=>{if(!viewing)return;await PDB.del(viewing);$("#pv").classList.remove("on");viewing=null;if(sel>-1)loadPhotos(D[sel])};
+function open(i){sel=i;const d=D[i],c=C[d.cat],got=found.has(d.id),pr=PREC[d.p];
+ const card=$("#card");card.style.setProperty("--c",c.c);
+ const codeOK=d.code&&d.code!="Random";
+ const fc=FCAT[d.cat]||d.cat, find=d.cat=="car"&&!/Randy|Moses|Pay/.test(d.n)?FIND.rare:FIND[fc];
+ const sell=d.cat=="loot"&&/Jewel/.test(d.n)?t("SELL_jewel"):d.cat=="loot"&&/Teddy/.test(d.n)?t("SELL_teddy"):SELL[d.cat]&&d.cat!="loot"?SELL[d.cat]:"";
+ const note=HT(L(d.note));
+ card.innerHTML=`<button class="x" aria-label="${t("close")}">×</button><div class="cat">${catN(d.cat).toUpperCase()}${d.tag?` · ${LANG=="he"?esc(L(d.tag)):`<bdi>${esc(d.tag).toUpperCase()}</bdi>`}`:""}</div><h2 ${DA()}>${HT(d.n)}</h2><div class="area" ${DA()}>${HT(L(d.a))}</div><div class="pay${money(d)?"":" t"}" ${DA()}>${HT(pay(d))}</div><div class="meta"><span class="pin-${d.p}">${t("pin",{p:t("p_"+d.p)})}</span><span class="${d.any?"w-any":"w-ch"}" ${DA()}>${d.u?HT(L(d.u)):t("chapter",{n:d.ch})}</span>${d.sec?`<span>${t("security",{s:t("sec_"+d.sec)})}</span>`:""}${locked(d)?`<span style="background:#4a1f2c">${t("lockedYou")}</span>`:""}</div>${pics(d)}${d.near&&d.p!="r"?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:d.near&&NEAR[d.n]?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:""}${find&&d.p!="b"?`<div class="find"><b>${t("exact")}</b> ${find}</div>`:""}${d.code?`<div class="codebox">${codeOK?`<small>${t("safeDoor")}</small><div class="big">${esc(d.code)}</div>`:`<small>${t("safe")}</small><p style="margin:2px 0 0;font-weight:700">${t("safeRandom")}</p>`}${d.where?`<details><summary>${t("safeWhere")}</summary><p ${DA()}>${HT(L(d.where))}</p></details>`:""}${d.clue?`<details><summary>${t("codeFrom")}</summary><p ${DA()}>${HT(L(d.clue))}</p></details>`:""}${d.src?`<small>${t("codeInfo")} <a href="${esc(d.src)}">GTA6SafeCode</a> (CC BY 4.0)</small>`:""}</div>`:""}${d.steps?`<ol ${DA()}>${d.steps.map(s=>`<li>${LANG=="he"?HT(L(s)):s}</li>`).join("")}</ol>`:""}<p ${DA()}>${note}</p>${sell?`<p class="sell">${sell}</p>`:""}<div class="acts"><button class="f${got?" on":""}">${got?t("isFound"):t("markFound")}</button><button class="w${wp==i?" on":""}">${wp==i?t("wptOn"):t("wpt")}</button><button class="m">${d.p=="u"?t("refix"):t("fix")}</button></div><a class="rep" target="_blank" rel="noopener" href="${issueURL(d)}">${t("report")}</a>`;
+ card.classList.add("show");loadPhotos(d);list();draw()}
+function close(){sel=-1;$("#card").classList.remove("show");list();draw()}
+
+$("#cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const key=b.dataset.k;on[key]=!on[key];b.setAttribute("aria-pressed",on[key]);list();draw()};
+$("#cats").ondblclick=e=>{const b=e.target.closest(".chip");if(!b)return;Object.keys(on).forEach(x=>on[x]=x==b.dataset.k);[...$("#cats").children].forEach(x=>x.setAttribute("aria-pressed",on[x.dataset.k]));list();draw()};
+$("#chs").onclick=e=>{const b=e.target.closest("button");if(!b)return;chap=+b.dataset.v;store.set("lmap-ch",chap);[...$("#chs").children].forEach(x=>x.setAttribute("aria-pressed",x==b));list();draw()};
+$("#when").onclick=e=>{const b=e.target.closest(".wchip");if(!b)return;const k=b.dataset.w;whenOn[k]=!whenOn[k];if(!Object.values(whenOn).some(Boolean))Object.keys(whenOn).forEach(x=>whenOn[x]=x==k);store.set("lmap-when",whenOn);whenUI();list();draw()};
+$("#when").ondblclick=e=>{const b=e.target.closest(".wchip");if(!b)return;Object.keys(whenOn).forEach(x=>whenOn[x]=x==b.dataset.w);store.set("lmap-when",whenOn);whenUI();list();draw()};
+$("#hidelock").onchange=e=>{hideLock=e.target.checked;store.set("lmap-hidelock",hideLock);list();draw()};
+$("#hide").onchange=e=>{hideFound=e.target.checked;store.set("lmap-hide",hideFound);list();draw()};
+$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();list();draw()};
+$("#list").onclick=e=>{const b=e.target.closest(".row");if(!b)return;const d=D[+b.dataset.i];$("#side").classList.remove("open");open(d.i);fly(d.x,d.y,Math.max(k,focusK(d)));$("#side").classList.remove("open")};
+$("#grab").onclick=()=>{const o=$("#side").classList.toggle("open");if(o&&sel>-1)close()};
+$("#card").onclick=e=>{if(e.target.closest(".x"))return close();
+ const d=D[sel];if(!d)return;
+ if(e.target.closest(".f")){found.has(d.id)?found.delete(d.id):found.add(d.id);store.set("lmap-found",[...found]);open(sel)}
+ if(e.target.closest(".w")){wp=wp==sel?null:sel;store.set("lmap-wp",wp);open(sel)}
+ if(e.target.closest(".m"))startMove(sel);
+ if(e.target.closest("[data-act=add]"))$("#pfile").click();
+ const ph=e.target.closest(".ph");if(ph){viewing=ph.dataset.k;$("#pv img").src=ph.dataset.u;$("#pv").classList.add("on")}};
+let moving=-1;
+function aimPos(){const a0=area(),cx=a0.x+a0.w/2,cy=a0.y+a0.h*(mob()?.42:.5);const a=$("#aim");a.style.left=cx+"px";a.style.top=cy+"px";return [cx,cy]}
+function startMove(i){moving=i;const d=D[i];document.body.classList.add("moving");$("#aim").classList.add("on");$("#movebar").classList.add("on");$("#mvreset").hidden=d.p!="u";$("#movetxt").textContent=t("moving",{n:d.n});const [ax,ay]=aimPos();cancelAnimationFrame(anim);k=Math.max(k,0.9);tx=ax-d.x*k;ty=ay-d.y*k;draw()}
+function endMove(){document.body.classList.remove("moving");$("#aim").classList.remove("on");$("#movebar").classList.remove("on");const i=moving;moving=-1;if(i>-1)open(i)}
+$("#mvcancel").onclick=endMove;
+$("#mvsave").onclick=()=>{const d=D[moving];const [ax,ay]=aimPos();const wx=(ax-tx)/k,wy=(ay-ty)/k;d.x=wx;d.y=wy;d.p="u";fixes[d.id]=[Math.round(wx),Math.round(-wy)];store.set("lmap-fix",fixes);expBtn();endMove()};
+$("#mvreset").onclick=()=>{const d=D[moving];d.x=d.ox;d.y=d.oy;d.p=d.op;delete fixes[d.id];store.set("lmap-fix",fixes);expBtn();endMove()};
+function issueURL(d,title,body){const base=`https://github.com/${REPO}/issues/new`;
+ if(d){const f=fixes[d.id];title=`[Pin] ${d.n}`;body=`**Spot:** ${d.n}\n**Category:** ${C[d.cat].n}\n**Area:** ${d.a}\n**Pin now:** ${Math.round(d.ox)}, ${Math.round(-d.oy)} (${PREC[d.op][0]})\n${f?`**My fix:** ${f[0]}, ${f[1]}\n`:""}\n**What's wrong?**\n\n`}
+ else if(!title){title="[Problem] ";body="**What's wrong, or what spot should be added?**\n\n**Where is it?** (area, nearby landmark)\n\n"}
+ return base+"?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)}
+function expBtn(){const n=Object.keys(fixes).length;const b=$("#exp");b.hidden=!n;b.textContent=t("sendfix",{n})}
+$("#exp").onclick=async()=>{const lines=D.filter(d=>fixes[d.id]).map(d=>`| ${d.n} | ${fixes[d.id][0]}, ${fixes[d.id][1]} | ${Math.round(d.ox)}, ${Math.round(-d.oy)} (${PREC[d.op][0]}) |`);
+ const body=`My pin fixes (in-game x, y):\n\n| Spot | My fix | Old pin |\n|---|---|---|\n${lines.join("\n")}\n\n**Notes:**\n\n`;
+ const url=issueURL(null,`[Pin fixes] ${lines.length} spot${lines.length>1?"s":""}`,body);
+ window.open(url,"_blank","noopener");
+ try{await navigator.clipboard.writeText(body);$("#exp").textContent=t("sent")}catch(e){const c=$("#card");c.style.setProperty("--c","#4fb3ff");c.innerHTML=`<button class="x" aria-label="${t("close")}">×</button><div class="cat">${t("yourFixes")}</div><p>${t("copyBlocked")}</p><textarea readonly dir="ltr" style="width:100%;height:160px;font:14px Saira,sans-serif;background:#141c24;color:#fff;border:1px solid #26323d;border-radius:8px;padding:8px">${esc(body)}</textarea>`;c.classList.add("show");sel=-1}};
+expBtn();
+$("#zin").onclick=()=>{const [cx,cy]=center();zoomAt(cx,cy,1.6)};
+$("#zout").onclick=()=>{const [cx,cy]=center();zoomAt(cx,cy,1/1.6)};
+$("#zfit").onclick=()=>{cancelAnimationFrame(anim);fit()};
+$("#gowp").onclick=()=>{if(wp!=null){const d=D[wp];open(wp);fly(d.x,d.y,Math.max(k,focusK(d)))}};
+addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;const [cx,cy]=center();if(e.key=="+"||e.key=="=")zoomAt(cx,cy,1.4);if(e.key=="-")zoomAt(cx,cy,1/1.4);if(e.key=="Escape")close();const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(m){tx+=m[0];ty+=m[1];draw()}});
+
+stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0018))},{passive:false});
+const ptr=new Map();let moved=0,pinch=null;
+stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;stage.classList.add("drag");cancelAnimationFrame(anim);
+ if(ptr.size==2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+stage.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(ptr.size==1){tx+=dx;ty+=dy;moved+=Math.abs(dx)+Math.abs(dy);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});draw()}
+ else if(ptr.size==2&&pinch){ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);moved+=99;zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pinch.d);pinch.d=d}});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)stage.classList.remove("drag");
+ if(moved<8&&e.type=="pointerup"){stage.releasePointerCapture?.(e.pointerId);const g=document.elementFromPoint(e.clientX,e.clientY)?.closest(".pin");
+  if(moving>-1)return;
+  if(g&&g.dataset.i)open(+g.dataset.i);
+  else if(g&&g.dataset.c){const ids=g.dataset.c.split(",").map(Number),xs=ids.map(i=>D[i].x),ys=ids.map(i=>D[i].y);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),60);const a=area();fly(cx,cy,Math.max(k*1.8,Math.min(a.w,a.h)/(span*1.6)))}
+  else if(sel>-1)close()}};
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+let ow=0,oh=0;const ro=new ResizeObserver(()=>{size();if(!ow){ow=W;oh=H;fit();return}tx+=(W-ow)/2;ty+=(H-oh)/2;ow=W;oh=H;draw();if(moving>-1)aimPos()});ro.observe(stage);
+
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG=="he"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll("[data-th]").forEach(e=>e.innerHTML=t(e.dataset.th).replace("{gtadb}",'<a href="https://map.gtadb.org">GTADB</a>').replace("{cc}",'<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'));
+ document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
+ document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
+ $("#lang").textContent=t("langBtn");$("#lang").setAttribute("aria-label",t("langName"));$("#repgen").href=issueURL();
+ document.querySelectorAll("#welcome [data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==LANG));
+ topUI();whenUI(true);expBtn();list();if(sel>-1)open(sel);if(moving>-1)$("#movetxt").textContent=t("moving",{n:D[moving].n});draw()}
+function setLang(l){LANG=l;store.set("lmap-lang",l);applyLang()}
+$("#lang").onclick=()=>setLang(LANG=="he"?"en":"he");
+$("#welcome").onclick=e=>{const b=e.target.closest("[data-l]");if(b)setLang(b.dataset.l);if(e.target.closest(".go")){$("#welcome").classList.remove("on");store.set("lmap-welcomed",1)}};
+applyLang();
+if(!store.get("lmap-welcomed",0))$("#welcome").classList.add("on");
+}
+</script>
+</body>
+</html>

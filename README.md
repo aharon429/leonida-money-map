@@ -13,7 +13,7 @@ A free, fan-made GTA VI map of money spots, bank vaults, hideouts, rare cars and
 
 ## Hosting (GitHub Pages)
 
-1. Put these files in a public repo named `leonida-money-map`. Keep the folder layout exactly as it is (`index.html`, `overview.webp`, `og.png`, `t1/`, `t2/`, `t3/`, `.nojekyll`).
+1. Put these files in a public repo named `leonida-money-map`. Keep the folder layout exactly as it is (`index.html`, `overview.webp`, `og.png`, `t1/`, `t2/`, `t3/`, `src/`, `.nojekyll`).
 2. In the repo, go to **Settings → Pages → Build and deployment**. Set Source to **Deploy from a branch**, Branch to **main**, and folder to **/ (root)**, then click **Save**.
 3. After a minute or two the map is live at `https://<your-username>.github.io/leonida-money-map/`.
 
@@ -23,7 +23,7 @@ The GitHub website only lets you drag in 100 files at a time, and each tile fold
 
 ## Updating
 
-Edit or replace `index.html` and push. Visitors keep their own found marks, pin fixes, photos and language choice, because those are saved in their browser.
+The map's content lives in `src/` (`spots.json` for the spots, `he.json` for the Hebrew). Edit those files, then run `python3 src/check.py`, which rebuilds `index.html` and tests it, and push. See [UPDATING.md](UPDATING.md) for the fields and rules. A daily automated update follows the same rules. Visitors keep their own found marks, pin fixes, photos and language choice, because those are saved in their browser.
 
 ## Privacy
 
