@@ -126,6 +126,8 @@ html[dir=rtl] .foot ul{padding-left:0;padding-right:18px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .exp{min-height:40px;border:1px solid #2b5b80;background:#12293b;border-radius:9px;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;color:#bfe3ff}
 .exp[hidden]{display:none}
+.repbtn{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #6a3b2c;background:#2a1712;border-radius:9px;color:#ffc9b5;text-decoration:none;font:700 14px "Saira Condensed",system-ui,sans-serif}
+.repbtn small{font:600 11px Saira,system-ui,sans-serif;color:#c9a395}
 .foot{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 .foot summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:13px}
 .foot li{margin:4px 0}
@@ -220,6 +222,7 @@ body.moving .side,body.moving .card,body.moving .ctl,body.moving .top{display:no
   <label class="tg"><span data-t="hidefound"></span><input type="checkbox" id="hide"></label>
   <div class="lbl"><span class="dot" style="background:#5fd17f"></span><span data-t="p_b"></span> &nbsp;<span class="dot" style="background:#f3c84d"></span><span data-t="pa_short"></span> &nbsp;<span class="dot" style="background:#f2849b"></span><span data-t="p_r"></span> &nbsp;<span class="dot" style="background:#4fb3ff"></span><span data-t="p_u"></span></div>
   <button class="exp" id="exp" hidden></button>
+  <a class="repbtn" id="repbtn" target="_blank" rel="noopener"><span data-t="reportBtn"></span><small data-t="reportSub"></small></a>
  </div>
  <div class="list" id="list"></div>
  <details class="foot">
@@ -271,7 +274,7 @@ en:{
  about1:"Fan-made and free. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. GTA and Grand Theft Auto are their trademarks.",
  about2:"Spot cards name story missions, which can count as light spoilers. Nothing past Chapter 4.",
  about3:"Your found marks, pin fixes and photos stay on this device. Nothing is sent anywhere unless you open a GitHub report.",
- reportGen:"Report a problem or suggest a spot",
+ reportGen:"Report a problem or suggest a spot",reportBtn:"⚑ Report a problem or a wrong pin",reportSub:"Opens GitHub (free account needed). Each spot card has its own report link too.",
  tipsH:"Tips",
  tip1:"<b>Green</b> pins are on the building itself. <b>Amber</b> pins are within about 100–200 m. <b>Red</b> pins only mark the area guides name. <b>Blue</b> pins are ones you fixed yourself.",
  tip2:"For amber and red pins, open the in-game map at the same streets: the card’s “in-game” line says which icon or menu shows the exact spot. Then tap <b>Fix pin</b> to lock it in, and send your fixes so everyone gets them.",
@@ -317,7 +320,7 @@ he:{
  about1:"נבנה על ידי מעריצים ובחינם. לא קשור ל־Rockstar Games או ל־Take-Two Interactive ולא מאושר על ידן. GTA ו־Grand Theft Auto הם סימני מסחר שלהן.",
  about2:"הכרטיסים מזכירים שמות של משימות בסיפור, וזה יכול להיחשב ספוילר קל. אין שום דבר אחרי פרק 4.",
  about3:"הסימונים, תיקוני הסיכות והתמונות שלכם נשמרים רק במכשיר הזה. שום דבר לא נשלח, אלא אם תפתחו דיווח ב־GitHub.",
- reportGen:"דווחו על בעיה או הציעו מקום",
+ reportGen:"דווחו על בעיה או הציעו מקום",reportBtn:"⚑ דווחו על בעיה או על סיכה שגויה",reportSub:"נפתח ב־GitHub (צריך חשבון חינמי). יש גם קישור דיווח בכרטיס של כל מקום.",
  tipsH:"טיפים",
  tip1:"סיכות <b>ירוקות</b> נמצאות על הבניין עצמו. סיכות <b>כתומות</b> במרחק של בערך 100–200 מ׳. סיכות <b>אדומות</b> מסמנות רק את האזור שהמדריכים מציינים. סיכות <b>כחולות</b> הן כאלה שתיקנתם בעצמכם.",
  tip2:"בסיכות כתומות ואדומות, פתחו את המפה במשחק באותם רחובות: השורה „במשחק” בכרטיס אומרת איזה סמל או תפריט מראה את המקום המדויק. אחר כך לחצו <b>תקנו סיכה</b>, ושלחו את התיקונים כדי שכולם יקבלו אותם.",
@@ -384,7 +387,7 @@ const HE=/*HE*/;
 const DIRS={north:"צפונית",south:"דרומית",east:"מזרחית",west:"מערבית",northeast:"צפון־מזרחית",northwest:"צפון־מערבית",southeast:"דרום־מזרחית",southwest:"דרום־מערבית"};
 const L=s=>LANG=="he"&&s&&HE[s]||s;
 function Lnear(s){if(LANG!="he"||!s)return s;if(HE[s])return HE[s];let m=s.match(/^At (.+)$/);if(m)return "ב־"+m[1];m=s.match(/^(\d+) m (\w+) of (.+)$/);if(m&&DIRS[m[2]])return `${m[1]} מ׳ ${DIRS[m[2]]} ל־${m[3]}`;return s}
-const LAT=/([A-Za-z][A-Za-z0-9'’!&.,:#\-–+\/ ]*[A-Za-z0-9!’'])/;
+const LAT=/([“"]?[A-Za-z][A-Za-z0-9'’!&.,:#\-–+\/ ]*[A-Za-z0-9!’'][…”"]*)/;
 function HT(s){s=String(s??"");if(LANG!="he")return esc(s).replace(/&lt;code&gt;(\d+)&lt;\/code&gt;/g,"<code>$1</code>");return s.split(/(<code>\d+<\/code>)/).map(p=>/^<code>\d+<\/code>$/.test(p)?p:p.split(LAT).map((q,i)=>i%2?`<bdi>${esc(q)}</bdi>`:esc(q)).join("")).join("")}
 const DA=()=>LANG=="he"?'dir="rtl"':'dir="auto"';
 let fixes={};try{fixes=JSON.parse(localStorage.getItem("lmap-fix"))||{}}catch(e){}
@@ -568,7 +571,7 @@ function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG=="h
  document.querySelectorAll("[data-th]").forEach(e=>e.innerHTML=t(e.dataset.th).replace("{gtadb}",'<a href="https://map.gtadb.org">GTADB</a>').replace("{cc}",'<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
- $("#lang").textContent=t("langBtn");$("#lang").setAttribute("aria-label",t("langName"));$("#repgen").href=issueURL();
+ $("#lang").textContent=t("langBtn");$("#lang").setAttribute("aria-label",t("langName"));$("#repgen").href=issueURL();$("#repbtn").href=issueURL();
  document.querySelectorAll("#welcome [data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==LANG));
  topUI();whenUI(true);expBtn();list();if(sel>-1)open(sel);if(moving>-1)$("#movetxt").textContent=t("moving",{n:D[moving].n});draw()}
 function setLang(l){LANG=l;store.set("lmap-lang",l);applyLang()}
