@@ -58,7 +58,25 @@ main.drag{cursor:grabbing}
 #welcome .row2 button{flex:1;min-height:48px;border-radius:11px;border:1px solid var(--line);background:#16202a;font:800 17px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
 #welcome .row2 button[aria-pressed=true]{border-color:var(--acc);background:#3a1830}
 #welcome .go{width:100%;margin-top:10px;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:800 19px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
-.card .rep{display:block;margin-top:10px;font-size:13px;color:#8cc8ff;text-decoration:none;min-height:32px;line-height:32px}
+#rpt{position:fixed;inset:0;z-index:25;background:#05080bcc;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#rpt.on{display:flex}
+#rpt .box{width:min(460px,100%);background:#0b0f13;border:1px solid var(--line);border-top:4px solid #e8794f;border-radius:16px;padding:16px 16px calc(14px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;margin:0}
+#rpt h3{margin:0 0 6px;font:800 24px "Saira Condensed",system-ui,sans-serif}
+#rpt .rspot{font-size:14px;color:var(--mute);margin-bottom:10px}#rpt .rspot b{color:var(--ink)}
+#rpt .rtypes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+#rpt .rtypes button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#16202a;font:700 14px "Saira Condensed",system-ui,sans-serif;cursor:pointer;padding:4px 8px}
+#rpt .rtypes button[aria-checked=true]{background:#4a2516;border-color:#e8794f;color:#fff}
+#rpt .rlab{display:block;font-size:13px;color:#cfe3f3;margin-bottom:4px}
+#rpt textarea{width:100%;min-height:96px;background:#141c24;color:#fff;border:1px solid #26323d;border-radius:10px;padding:10px;font:15px/1.4 Saira,system-ui,sans-serif;resize:vertical}
+#rpt .rinfo{font-size:12px;color:#9fd3ff;margin:6px 2px 0}
+#rpt .rnote{font-size:12px;color:var(--mute);margin:6px 2px 0}
+#rpt .rmsg{font-size:14px;font-weight:700;margin:8px 2px 0;min-height:20px}
+#rpt .rmsg.ok{color:#7ee08a}#rpt .rmsg.bad{color:#ff9b9b}
+#rpt .rbtns{display:flex;gap:8px;margin-top:8px}
+#rpt .rbtns button{flex:1;min-height:48px;border-radius:11px;border:1px solid var(--line);background:#16202a;font:800 17px "Saira Condensed",system-ui,sans-serif;cursor:pointer}
+#rpt .rsend{background:#e8794f!important;border-color:#e8794f!important;color:#fff}
+#rpt .rsend:disabled{opacity:.6}
+.card .rep{border:0;background:none;padding:0;cursor:pointer;text-align:start;display:block;margin-top:10px;font-size:13px;color:#8cc8ff;text-decoration:none;min-height:32px;line-height:32px}
 .foot h4{margin:10px 0 2px;color:var(--ink);font-size:13px}
 html[dir=rtl] .card{border-left:1px solid var(--line);border-right:4px solid var(--c,#fff)}
 html[dir=rtl] .card .x{right:auto;left:6px}
@@ -125,7 +143,7 @@ html[dir=rtl] .foot ul{padding-left:0;padding-right:18px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .exp{min-height:40px;border:1px solid #2b5b80;background:#12293b;border-radius:9px;font:700 14px "Saira Condensed",sans-serif;cursor:pointer;color:#bfe3ff}
 .exp[hidden]{display:none}
-.repbtn{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #6a3b2c;background:#2a1712;border-radius:9px;color:#ffc9b5;text-decoration:none;font:700 14px "Saira Condensed",system-ui,sans-serif}
+.repbtn{width:100%;text-align:start;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #6a3b2c;background:#2a1712;border-radius:9px;color:#ffc9b5;text-decoration:none;font:700 14px "Saira Condensed",system-ui,sans-serif}
 .repbtn small{font:600 11px Saira,system-ui,sans-serif;color:#c9a395}
 .foot{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 .foot summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:13px}
@@ -221,13 +239,13 @@ body.moving .side,body.moving .card,body.moving .ctl,body.moving .top{display:no
   <label class="tg"><span data-t="hidefound"></span><input type="checkbox" id="hide"></label>
   <div class="lbl"><span class="dot" style="background:#5fd17f"></span><span data-t="p_b"></span> &nbsp;<span class="dot" style="background:#f3c84d"></span><span data-t="pa_short"></span> &nbsp;<span class="dot" style="background:#f2849b"></span><span data-t="p_r"></span> &nbsp;<span class="dot" style="background:#4fb3ff"></span><span data-t="p_u"></span></div>
   <button class="exp" id="exp" hidden></button>
-  <a class="repbtn" id="repbtn" target="_blank" rel="noopener"><span data-t="reportBtn"></span><small data-t="reportSub"></small></a>
+  <button class="repbtn" id="repbtn" type="button"><span data-t="reportBtn"></span><small data-t="reportSub"></small></button>
  </div>
  <div class="list" id="list"></div>
  <details class="foot">
   <summary data-t="footSum"></summary>
   <h4 data-t="aboutH"></h4>
-  <ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li><li><a id="repgen" target="_blank" rel="noopener" data-t="reportGen"></a></li></ul>
+  <ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li><li><a href="#" id="repgen" data-t="reportGen"></a></li></ul>
   <h4 data-t="tipsH"></h4>
   <ul><li data-th="tip1"></li><li data-th="tip2"></li><li data-th="tip3"></li><li data-th="tip4"></li><li data-th="tip5"></li></ul>
   <h4 data-t="creditsH"></h4>
@@ -242,6 +260,17 @@ body.moving .side,body.moving .card,body.moving .ctl,body.moving .top{display:no
 <div class="credit" data-t="credit"></div>
 
 <div id="pv" role="dialog" aria-label="Photo"><img alt=""><div class="bar"><button class="del" data-t="delPhoto"></button><button class="cls" data-t="close"></button></div></div>
+<div id="rpt" role="dialog" aria-modal="true" aria-labelledby="rpth"><form class="box" novalidate>
+ <h3 id="rpth" data-t="repTitle"></h3>
+ <div class="rspot"><span data-t="repSpot"></span> <b id="rspot" dir="auto"></b></div>
+ <div class="rtypes" role="radiogroup" id="rtypes"></div>
+ <label class="rlab" for="rtxt" data-t="repDetails"></label>
+ <textarea id="rtxt" maxlength="1500" rows="4"></textarea>
+ <p class="rinfo" id="rinfo"></p>
+ <p class="rnote" data-t="repNote"></p>
+ <p class="rmsg" id="rmsg" role="status" aria-live="polite"></p>
+ <div class="rbtns"><button type="button" class="rcancel" data-t="repCancel"></button><button type="submit" class="rsend" data-t="repSend"></button></div>
+</form></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wh"><div class="box"><h2 id="wh">Leonida <b>Money Map</b></h2><div class="sub" data-t="sub"></div><p class="lead" data-t="welcomeLead"></p><ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li></ul><div class="row2"><button data-l="en">English</button><button data-l="he">עברית</button></div><button class="go" data-t="start"></button></div></div>
 <input type="file" id="pfile" accept="image/*" multiple hidden>
 <script>
@@ -272,8 +301,8 @@ en:{
  aboutH:"About",
  about1:"Fan-made and free. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. GTA and Grand Theft Auto are their trademarks.",
  about2:"Spot cards name story missions, which can count as light spoilers. Nothing past Chapter 4.",
- about3:"Your found marks, pin fixes and photos stay on this device. Nothing is sent anywhere unless you open a GitHub report.",
- reportGen:"Report a problem or suggest a spot",reportBtn:"⚑ Report a problem or a wrong pin",reportSub:"Opens GitHub (free account needed). Each spot card has its own report link too.",
+ about3:"Your found marks, pin fixes and photos stay on this device. Nothing is sent anywhere unless you send a report yourself.",
+ reportGen:"Report a problem or suggest a spot",reportBtn:"⚑ Report a problem or a wrong pin",reportSub:"No account needed. Takes 10 seconds.",repTitle:"Report a problem",repSpot:"Spot:",repGeneral:"General (not one spot)",ty_pin:"Wrong pin location",ty_info:"Wrong info or code",ty_new:"Missing spot",ty_other:"Other",repDetails:"What’s wrong? Be specific: street, landmark, the correct code…",repNote:"No account needed. Reports are anonymous: no names or emails are collected.",repSend:"Send report",repCancel:"Cancel",repSending:"Sending…",repThanks:"Thanks! Your report was sent.",repFail:"Couldn’t send. Check your connection and try again.",repShort:"Write a few words first.",repWait:"Please wait a moment before sending another report.",repFixInc:"Your pin fix ({x}, {y}) will be included.",repFixes:"Pin fixes ({n} spots)",
  tipsH:"Tips",
  tip1:"<b>Green</b> pins are on the building itself. <b>Amber</b> pins are within about 100–200 m. <b>Red</b> pins only mark the area guides name. <b>Blue</b> pins are ones you fixed yourself.",
  tip2:"For amber and red pins, open the in-game map at the same streets: the card’s “in-game” line says which icon or menu shows the exact spot. Then tap <b>Fix pin</b> to lock it in, and send your fixes so everyone gets them.",
@@ -318,8 +347,8 @@ he:{
  aboutH:"אודות",
  about1:"נבנה על ידי מעריצים ובחינם. לא קשור ל־Rockstar Games או ל־Take-Two Interactive ולא מאושר על ידן. GTA ו־Grand Theft Auto הם סימני מסחר שלהן.",
  about2:"הכרטיסים מזכירים שמות של משימות בסיפור, וזה יכול להיחשב ספוילר קל. אין שום דבר אחרי פרק 4.",
- about3:"הסימונים, תיקוני הסיכות והתמונות שלכם נשמרים רק במכשיר הזה. שום דבר לא נשלח, אלא אם תפתחו דיווח ב־GitHub.",
- reportGen:"דווחו על בעיה או הציעו מקום",reportBtn:"⚑ דווחו על בעיה או על סיכה שגויה",reportSub:"נפתח ב־GitHub (צריך חשבון חינמי). יש גם קישור דיווח בכרטיס של כל מקום.",
+ about3:"הסימונים, תיקוני הסיכות והתמונות שלכם נשמרים רק במכשיר הזה. שום דבר לא נשלח, אלא אם תשלחו דיווח בעצמכם.",
+ reportGen:"דווחו על בעיה או הציעו מקום",reportBtn:"⚑ דווחו על בעיה או על סיכה שגויה",reportSub:"בלי חשבון. לוקח 10 שניות.",repTitle:"דיווח על בעיה",repSpot:"מקום:",repGeneral:"כללי (לא מקום מסוים)",ty_pin:"הסיכה לא במקום",ty_info:"מידע או קוד שגוי",ty_new:"מקום חסר",ty_other:"אחר",repDetails:"מה הבעיה? כמה שיותר מדויק: רחוב, ציון דרך, הקוד הנכון…",repNote:"לא צריך חשבון. הדיווח אנונימי: לא נאספים שמות או כתובות מייל.",repSend:"שליחת דיווח",repCancel:"ביטול",repSending:"שולח…",repThanks:"תודה! הדיווח נשלח.",repFail:"השליחה נכשלה. בדקו את החיבור ונסו שוב.",repShort:"כתבו קודם כמה מילים.",repWait:"חכו רגע לפני דיווח נוסף.",repFixInc:"תיקון הסיכה שלכם ({x}, {y}) יצורף לדיווח.",repFixes:"תיקוני סיכות ({n} מקומות)",
  tipsH:"טיפים",
  tip1:"סיכות <b>ירוקות</b> נמצאות על הבניין עצמו. סיכות <b>כתומות</b> במרחק של בערך 100–200 מ׳. סיכות <b>אדומות</b> מסמנות רק את האזור שהמדריכים מציינים. סיכות <b>כחולות</b> הן כאלה שתיקנתם בעצמכם.",
  tip2:"בסיכות כתומות ואדומות, פתחו את המפה במשחק באותם רחובות: השורה „במשחק” בכרטיס אומרת איזה סמל או תפריט מראה את המקום המדויק. אחר כך לחצו <b>תקנו סיכה</b>, ושלחו את התיקונים כדי שכולם יקבלו אותם.",
@@ -636,7 +665,7 @@ function open(i){sel=i;const d=D[i],c=C[d.cat],got=found.has(d.id),pr=PREC[d.p];
  const fc=FCAT[d.cat]||d.cat, find=d.cat=="car"&&!/Randy|Moses|Pay/.test(d.n)?FIND.rare:FIND[fc];
  const sell=d.cat=="loot"&&/Jewel/.test(d.n)?t("SELL_jewel"):d.cat=="loot"&&/Teddy/.test(d.n)?t("SELL_teddy"):SELL[d.cat]&&d.cat!="loot"?SELL[d.cat]:"";
  const note=HT(L(d.note));
- card.innerHTML=`<button class="x" aria-label="${t("close")}">×</button><div class="cat">${catN(d.cat).toUpperCase()}${d.tag?` · ${LANG=="he"?esc(L(d.tag)):`<bdi>${esc(d.tag).toUpperCase()}</bdi>`}`:""}</div><h2 ${DA()}>${HT(d.n)}</h2><div class="area" ${DA()}>${HT(L(d.a))}</div><div class="pay${money(d)?"":" t"}" ${DA()}>${HT(pay(d))}</div><div class="meta"><span class="pin-${d.p}">${t("pin",{p:t("p_"+d.p)})}</span><span class="${d.any?"w-any":"w-ch"}" ${DA()}>${d.u?HT(L(d.u)):t("chapter",{n:d.ch})}</span>${d.sec?`<span>${t("security",{s:t("sec_"+d.sec)})}</span>`:""}${locked(d)?`<span style="background:#4a1f2c">${t("lockedYou")}</span>`:""}</div>${pics(d)}${d.near&&d.p!="r"?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:d.near&&NEAR[d.n]?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:""}${find&&d.p!="b"?`<div class="find"><b>${t("exact")}</b> ${find}</div>`:""}${d.code?`<div class="codebox">${codeOK?`<small>${t("safeDoor")}</small><div class="big">${esc(d.code)}</div>`:`<small>${t("safe")}</small><p style="margin:2px 0 0;font-weight:700">${t("safeRandom")}</p>`}${d.where?`<details><summary>${t("safeWhere")}</summary><p ${DA()}>${HT(L(d.where))}</p></details>`:""}${d.clue?`<details><summary>${t("codeFrom")}</summary><p ${DA()}>${HT(L(d.clue))}</p></details>`:""}${d.src?`<small>${t("codeInfo")} <a href="${esc(d.src)}">GTA6SafeCode</a> (CC BY 4.0)</small>`:""}</div>`:""}${d.steps?`<ol ${DA()}>${d.steps.map(s=>`<li>${LANG=="he"?HT(L(s)):s}</li>`).join("")}</ol>`:""}<p ${DA()}>${note}</p>${sell?`<p class="sell">${sell}</p>`:""}<div class="acts"><button class="f${got?" on":""}">${got?t("isFound"):t("markFound")}</button><button class="w${wp==i?" on":""}">${wp==i?t("wptOn"):t("wpt")}</button><button class="m">${d.p=="u"?t("refix"):t("fix")}</button></div><a class="rep" target="_blank" rel="noopener" href="${issueURL(d)}">${t("report")}</a>`;
+ card.innerHTML=`<button class="x" aria-label="${t("close")}">×</button><div class="cat">${catN(d.cat).toUpperCase()}${d.tag?` · ${LANG=="he"?esc(L(d.tag)):`<bdi>${esc(d.tag).toUpperCase()}</bdi>`}`:""}</div><h2 ${DA()}>${HT(d.n)}</h2><div class="area" ${DA()}>${HT(L(d.a))}</div><div class="pay${money(d)?"":" t"}" ${DA()}>${HT(pay(d))}</div><div class="meta"><span class="pin-${d.p}">${t("pin",{p:t("p_"+d.p)})}</span><span class="${d.any?"w-any":"w-ch"}" ${DA()}>${d.u?HT(L(d.u)):t("chapter",{n:d.ch})}</span>${d.sec?`<span>${t("security",{s:t("sec_"+d.sec)})}</span>`:""}${locked(d)?`<span style="background:#4a1f2c">${t("lockedYou")}</span>`:""}</div>${pics(d)}${d.near&&d.p!="r"?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:d.near&&NEAR[d.n]?`<p class="look"><b>${t("look")}</b> ${HT(Lnear(d.near))}</p>`:""}${find&&d.p!="b"?`<div class="find"><b>${t("exact")}</b> ${find}</div>`:""}${d.code?`<div class="codebox">${codeOK?`<small>${t("safeDoor")}</small><div class="big">${esc(d.code)}</div>`:`<small>${t("safe")}</small><p style="margin:2px 0 0;font-weight:700">${t("safeRandom")}</p>`}${d.where?`<details><summary>${t("safeWhere")}</summary><p ${DA()}>${HT(L(d.where))}</p></details>`:""}${d.clue?`<details><summary>${t("codeFrom")}</summary><p ${DA()}>${HT(L(d.clue))}</p></details>`:""}${d.src?`<small>${t("codeInfo")} <a href="${esc(d.src)}">GTA6SafeCode</a> (CC BY 4.0)</small>`:""}</div>`:""}${d.steps?`<ol ${DA()}>${d.steps.map(s=>`<li>${LANG=="he"?HT(L(s)):s}</li>`).join("")}</ol>`:""}<p ${DA()}>${note}</p>${sell?`<p class="sell">${sell}</p>`:""}<div class="acts"><button class="f${got?" on":""}">${got?t("isFound"):t("markFound")}</button><button class="w${wp==i?" on":""}">${wp==i?t("wptOn"):t("wpt")}</button><button class="m">${d.p=="u"?t("refix"):t("fix")}</button></div><button type="button" class="rep">${t("report")}</button>`;
  card.classList.add("show");loadPhotos(d);list();draw()}
 function close(){sel=-1;$("#card").classList.remove("show");list();draw()}
 
@@ -655,6 +684,7 @@ $("#card").onclick=e=>{if(e.target.closest(".x"))return close();
  if(e.target.closest(".f")){found.has(d.id)?found.delete(d.id):found.add(d.id);store.set("lmap-found",[...found]);open(sel)}
  if(e.target.closest(".w")){wp=wp==sel?null:sel;store.set("lmap-wp",wp);open(sel)}
  if(e.target.closest(".m"))startMove(sel);
+ if(e.target.closest(".rep"))openReport(d);
  if(e.target.closest("[data-act=add]"))$("#pfile").click();
  const ph=e.target.closest(".ph");if(ph){viewing=ph.dataset.k;$("#pv img").src=ph.dataset.u;$("#pv").classList.add("on")}};
 let moving=-1;
@@ -669,17 +699,13 @@ function issueURL(d,title,body){const base=`https://github.com/${REPO}/issues/ne
  else if(!title){title="[Problem] ";body="**What's wrong, or what spot should be added?**\n\n**Where is it?** (area, nearby landmark)\n\n"}
  return base+"?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)}
 function expBtn(){const n=Object.keys(fixes).length;const b=$("#exp");b.hidden=!n;b.textContent=t("sendfix",{n})}
-$("#exp").onclick=async()=>{const lines=D.filter(d=>fixes[d.id]).map(d=>`| ${d.n} | ${fixes[d.id][0]}, ${fixes[d.id][1]} | ${Math.round(d.ox)}, ${Math.round(-d.oy)} (${PREC[d.op][0]}) |`);
- const body=`My pin fixes (in-game x, y):\n\n| Spot | My fix | Old pin |\n|---|---|---|\n${lines.join("\n")}\n\n**Notes:**\n\n`;
- const url=issueURL(null,`[Pin fixes] ${lines.length} spot${lines.length>1?"s":""}`,body);
- window.open(url,"_blank","noopener");
- try{await navigator.clipboard.writeText(body);$("#exp").textContent=t("sent")}catch(e){const c=$("#card");c.style.setProperty("--c","#4fb3ff");c.innerHTML=`<button class="x" aria-label="${t("close")}">×</button><div class="cat">${t("yourFixes")}</div><p>${t("copyBlocked")}</p><textarea readonly dir="ltr" style="width:100%;height:160px;font:14px Saira,sans-serif;background:#141c24;color:#fff;border:1px solid #26323d;border-radius:8px;padding:8px">${esc(body)}</textarea>`;c.classList.add("show");sel=-1}};
+$("#exp").onclick=()=>{const fx=D.filter(d=>fixes[d.id]);openReport(null,{type:"pin",spot:t("repFixes",{n:fx.length}),text:fx.map(d=>`${d.n}: ${fixes[d.id][0]}, ${fixes[d.id][1]} (was ${Math.round(d.ox)}, ${Math.round(-d.oy)})`).join("\n")+"\n\n"})};
 expBtn();
 $("#zin").onclick=()=>{const [cx,cy]=center();zoomAt(cx,cy,1.6)};
 $("#zout").onclick=()=>{const [cx,cy]=center();zoomAt(cx,cy,1/1.6)};
 $("#zfit").onclick=()=>{cancelAnimationFrame(anim);fit()};
 $("#gowp").onclick=()=>{if(wp!=null){const d=D[wp];open(wp);fly(d.x,d.y,Math.max(k,focusK(d)))}};
-addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;const [cx,cy]=center();if(e.key=="+"||e.key=="=")zoomAt(cx,cy,1.4);if(e.key=="-")zoomAt(cx,cy,1/1.4);if(e.key=="Escape")close();const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(m){tx+=m[0];ty+=m[1];draw()}});
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key=="Escape"&&$("#rpt").classList.contains("on"))closeReport();return}const [cx,cy]=center();if(e.key=="+"||e.key=="=")zoomAt(cx,cy,1.4);if(e.key=="-")zoomAt(cx,cy,1/1.4);if(e.key=="Escape"){if($("#rpt").classList.contains("on"))return closeReport();close()}const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(m){tx+=m[0];ty+=m[1];draw()}});
 
 stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0018))},{passive:false});
 const ptr=new Map();let moved=0,pinch=null;
@@ -697,12 +723,36 @@ const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
 let ow=0,oh=0;const ro=new ResizeObserver(()=>{size();if(!ow){ow=W;oh=H;fit();return}tx+=(W-ow)/2;ty+=(H-oh)/2;ow=W;oh=H;draw();if(moving>-1)aimPos()});ro.observe(stage);
 
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLScyDxMD6SkYpsn5JSw_1N1TE_jefWVccQIP15fo68LLhE_X0Q/formResponse";
+const FE={spot:"entry.1691923542",type:"entry.1731288171",details:"entry.69933425"};
+const TYPES=["pin","info","new","other"],TYPE_EN={pin:"Wrong pin location",info:"Wrong info or code",new:"Missing spot",other:"Other"};
+let rpt={d:null,type:"pin",spot:""};
+function rtypesUI(){$("#rtypes").innerHTML=TYPES.map(k=>`<button type="button" role="radio" aria-checked="${rpt.type==k}" data-k="${k}">${t("ty_"+k)}</button>`).join("")}
+function openReport(d,o={}){rpt={d,type:o.type||(d?(d.p=="b"?"info":"pin"):"other"),spot:o.spot||(d?d.n:"")};
+ $("#rspot").textContent=rpt.spot||t("repGeneral");rtypesUI();$("#rtxt").value=o.text||"";$("#rmsg").textContent="";$("#rmsg").className="rmsg";
+ const f=d&&fixes[d.id];$("#rinfo").textContent=f?t("repFixInc",{x:f[0],y:f[1]}):"";$("#rinfo").hidden=!f;
+ $(".rsend").disabled=false;$("#rpt").classList.add("on");setTimeout(()=>$("#rtxt").focus(),50)}
+function closeReport(){$("#rpt").classList.remove("on")}
+$("#rtypes").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;rpt.type=b.dataset.k;rtypesUI()};
+$("#rpt .rcancel").onclick=closeReport;
+$("#rpt").onclick=e=>{if(e.target.id=="rpt")closeReport()};
+$("#rpt form").onsubmit=async e=>{e.preventDefault();const msg=$("#rmsg"),txt=$("#rtxt").value.trim();
+ if(txt.length<3){msg.textContent=t("repShort");msg.className="rmsg bad";return}
+ const last=+store.get("lmap-rlast",0);if(Date.now()-last<30000){msg.textContent=t("repWait");msg.className="rmsg bad";return}
+ const d=rpt.d,f=d&&fixes[d.id];
+ const extra=["","---",d?`Pin now: ${Math.round(d.ox)}, ${Math.round(-d.oy)} (${PREC[d.op][0]})`:"",f?`Player pin fix: ${f[0]}, ${f[1]}`:"",`Language: ${LANG}`,`Screen: ${innerWidth}x${innerHeight}`].filter(Boolean).join("\n");
+ const body=new URLSearchParams({[FE.spot]:rpt.spot||"(general)",[FE.type]:TYPE_EN[rpt.type],[FE.details]:(txt+"\n"+extra).slice(0,3000)});
+ $(".rsend").disabled=true;msg.textContent=t("repSending");msg.className="rmsg";
+ try{await fetch(FORM,{method:"POST",mode:"no-cors",body});store.set("lmap-rlast",Date.now());msg.textContent=t("repThanks");msg.className="rmsg ok";$("#rtxt").value="";setTimeout(closeReport,1600)}
+ catch(err){msg.textContent=t("repFail");msg.className="rmsg bad";$(".rsend").disabled=false}};
+$("#repbtn").onclick=()=>openReport(null);
+$("#repgen").onclick=e=>{e.preventDefault();openReport(null)};
 function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG=="he"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-th]").forEach(e=>e.innerHTML=t(e.dataset.th).replace("{gtadb}",'<a href="https://map.gtadb.org">GTADB</a>').replace("{cc}",'<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
- $("#lang").textContent=t("langBtn");$("#lang").setAttribute("aria-label",t("langName"));$("#repgen").href=issueURL();$("#repbtn").href=issueURL();
+ $("#lang").textContent=t("langBtn");$("#lang").setAttribute("aria-label",t("langName"));if($("#rpt").classList.contains("on"))rtypesUI();
  document.querySelectorAll("#welcome [data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==LANG));
  topUI();whenUI(true);expBtn();list();if(sel>-1)open(sel);if(moving>-1)$("#movetxt").textContent=t("moving",{n:D[moving].n});draw()}
 function setLang(l){LANG=l;store.set("lmap-lang",l);applyLang()}

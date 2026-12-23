@@ -6,10 +6,9 @@ A free, fan-made GTA VI map of money spots, bank vaults, hideouts, rare cars and
 
 ## Found a wrong pin or a missing spot?
 
-[Open an issue](../../issues/new). The fastest way is in the map itself:
+Use **⚑ Report a problem** in the map. It's on every spot card and at the top of the spots list. No account is needed, and reports are anonymous. If you've fixed pins with **Fix pin**, **Send my pin fixes** sends them all at once.
 
-- Every spot card has a **⚑ Report a problem with this spot** link. It opens an issue that already includes the spot's name and coordinates.
-- If you've fixed pins with **Fix pin**, the spots list shows a **Send my pin fixes** button. It opens one issue with all your fixes in a table.
+GitHub users can also [open an issue](../../issues/new).
 
 ## Hosting (GitHub Pages)
 
